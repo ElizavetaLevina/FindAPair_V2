@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ShadowTextStyle.Level">
+        <item name="android:layout_width">50dp</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:background">@drawable/style_close</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ShadowTextStyle.Level.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="ShadowTextStyle.Level.Large">
+        <item name="android:layout_width">70dp</item>
+        <item name="android:layout_height">70dp</item>
+        <item name="android:layout_marginEnd">25dp</item>
+        <item name="android:textSize">35sp</item>
+    </style>
+
+    <style name="ShadowTextStyle.Level.Large.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="ShadowTextStyle.Level.Small">
+        <item name="android:layout_width">45dp</item>
+        <item name="android:layout_height">45dp</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="ShadowTextStyle.Level.Small.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="ShadowTextStyle.Level.XLarge">
+        <item name="android:layout_width">90dp</item>
+        <item name="android:layout_height">90dp</item>
+        <item name="android:layout_marginEnd">30dp</item>
+        <item name="android:textSize">50sp</item>
+    </style>
+
+    <style name="ShadowTextStyle.Level.XLarge.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+</resources>
