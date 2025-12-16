@@ -4,14 +4,19 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.yandex.mobile.ads.banner.BannerAdView;
+
+import org.w3c.dom.Text;
 
 import javax.inject.Inject;
 
@@ -19,6 +24,7 @@ import gg.game.findacouple.R;
 import gg.game.findacouple.data.enums.NameSoundEnum;
 import gg.game.findacouple.domain.managers.AdManager;
 import gg.game.findacouple.domain.repository.AudioManager;
+import gg.game.findacouple.domain.utils.ViewSpacingHelper;
 
 /**
  * Базовый класс для всех активити приложения
@@ -30,12 +36,14 @@ public abstract class BaseActivity extends AppCompatActivity {
     AudioManager audioManager;
     @Inject
     AdManager adManager;
+    protected ViewSpacingHelper viewSpacingHelper;
     protected boolean isStartingNewActivity = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setupFullScreen();
+        initializeHelper();
     }
 
     /**
@@ -72,6 +80,10 @@ public abstract class BaseActivity extends AppCompatActivity {
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+    }
+
+    private void initializeHelper() {
+        viewSpacingHelper = new ViewSpacingHelper(getApplicationContext());
     }
 
     protected void initializeApplication() {
@@ -117,9 +129,10 @@ public abstract class BaseActivity extends AppCompatActivity {
     /**
      * Инициализирует идентификатор View по его имени
      * Генерирует имя ресурса по шаблону: префикс1 + ID + префикс2
-     * @param prefixFirst первый префикс для имени ресурса
+     *
+     * @param prefixFirst  первый префикс для имени ресурса
      * @param prefixSecond второй префикс для имени ресурса
-     * @param id числовой идентификатор (может быть null)
+     * @param id           числовой идентификатор (может быть null)
      * @return идентификатор ресурса View или 0 если ресурс не найден
      */
     @SuppressLint("DiscouragedApi")
@@ -141,7 +154,7 @@ public abstract class BaseActivity extends AppCompatActivity {
      *
      * @param cls класс для Intent
      */
-    protected void navigateTo(Class <?> cls) {
+    protected void navigateTo(Class<?> cls) {
         isStartingNewActivity = true;
         startActivity(new Intent(this, cls));
         finish();
@@ -171,5 +184,58 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void playBackSound() {
         if (!isDestroyed() && !isFinishing())
             audioManager.playSound(NameSoundEnum.BUTTON_BACK);
+    }
+
+    /**
+     * Обновление внешних отступов снизу у массива view
+     * @param marginRatio процент от высоты экрана
+     * @param views массив view
+     */
+    protected void updateBottomMargin(float marginRatio, View... views) {
+        for (View view : views) {
+            var layoutParam = (ConstraintLayout.LayoutParams) view.getLayoutParams();
+            var margins = viewSpacingHelper.bottomMargin(marginRatio);
+
+            layoutParam.bottomMargin = margins.bottom;
+            view.setLayoutParams(layoutParam);
+        }
+    }
+
+    /**
+     * Обновление внешних отступов справа у массива view
+     * @param marginRatio процент от высоты экрана
+     * @param views массив view
+     */
+    protected void updateRightMargin(float marginRatio, View... views) {
+        for (View view : views) {
+            var layoutParam = (ConstraintLayout.LayoutParams) view.getLayoutParams();
+            var margin = viewSpacingHelper.rightMargin(marginRatio);
+
+            layoutParam.rightMargin = margin.right;
+            view.setLayoutParams(layoutParam);
+        }
+    }
+
+    /**
+     * Обновление внутренних горизонтальных отступов у массива view
+     * @param paddingRatio процент от высоты экрана
+     * @param views массив view
+     */
+    protected void updateHorizontalPadding(float paddingRatio, View... views) {
+        for (View view : views) {
+            var horizontalPadding = viewSpacingHelper.horizontalPadding(paddingRatio);
+            view.setPadding(horizontalPadding.left, 0, horizontalPadding.right, 0);
+        }
+    }
+
+    /**
+     * Обновление размера текста у массива textView
+     * @param textSizeRatio процент от высоты textView
+     * @param textViews массив textView
+     */
+    protected void updateTextSize(float textSizeRatio, TextView... textViews) {
+        for (TextView view : textViews) {
+            view.setTextSize(TypedValue.COMPLEX_UNIT_PX, view.getHeight() * textSizeRatio);
+        }
     }
 }

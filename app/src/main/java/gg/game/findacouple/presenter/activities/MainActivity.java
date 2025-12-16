@@ -17,16 +17,33 @@ import gg.game.findacouple.domain.managers.DialogManager;
  */
 @AndroidEntryPoint
 public class MainActivity extends BaseActivity {
+    private static final float MARGIN_RATIO = 0.02f;
+    private static final float PADDING_RATIO = 0.02f;
+    private static final float TEXT_SIZE_RATIO = 0.5f;
     @Inject
     GameProgressLogic gameProgress;
     @Inject
     DialogManager dialogManager;
+    private TextView btn_start, btn_setting;
+    private boolean startActivity = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         setupNavigationButtons();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus || !startActivity) return;
+
+        updateBottomMargin(MARGIN_RATIO, btn_start, btn_setting);
+        updateHorizontalPadding(PADDING_RATIO, btn_start, btn_setting);
+        updateTextSize(TEXT_SIZE_RATIO, btn_start, btn_setting, findViewById(R.id.text_score), findViewById(R.id.total_score));
+        updateRightMargin(MARGIN_RATIO, findViewById(R.id.text_score));
+        startActivity = false;
     }
 
     @Override
@@ -45,14 +62,16 @@ public class MainActivity extends BaseActivity {
      * - Кнопка "Настройки"
      */
     private void setupNavigationButtons() {
-        ((TextView) findViewById(R.id.totalScore)).setText(String.valueOf(gameProgress.getScore()));
+        ((TextView) findViewById(R.id.total_score)).setText(String.valueOf(gameProgress.getScore()));
 
-        findViewById(R.id.btn_start).setOnClickListener(view -> {
+        btn_start = findViewById(R.id.btn_start);
+        btn_start.setOnClickListener(view -> {
             playButtonSound();
             navigateToNextActivity();
         });
 
-        findViewById(R.id.btn_setting).setOnClickListener(view -> {
+        btn_setting = findViewById(R.id.btn_setting);
+        btn_setting.setOnClickListener(view -> {
             playButtonSound();
             createAndShowDialogSettings();
         });
