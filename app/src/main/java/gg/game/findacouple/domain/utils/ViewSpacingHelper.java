@@ -22,6 +22,11 @@ public class ViewSpacingHelper {
         return MarginDTO.rightMargin(rightMargin);
     }
 
+    public MarginDTO topLeftMargin(float percent) {
+        int margin = calculateWidthPixels(percent);
+        return MarginDTO.topLeftMargin(margin, margin);
+    }
+
     public MarginDTO horizontalPadding(float percent) {
         int horizontalPadding = calculateWidthPixels(percent);
         return MarginDTO.horizontalPadding(horizontalPadding);

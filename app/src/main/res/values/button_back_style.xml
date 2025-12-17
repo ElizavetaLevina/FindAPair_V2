@@ -60,33 +60,4 @@
         <item name="android:paddingRight">45dp</item>
     </style>
 
-    <style name="ShadowTextStyle.ButtonStyle.Continue">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">0dp</item>
-        <item name="android:layout_weight">17</item>
-        <item name="android:layout_marginTop">5dp</item>
-    </style>
-
-    <style name="ShadowTextStyle.ButtonStyle.Continue.Large">
-        <item name="android:paddingLeft">30dp</item>
-        <item name="android:paddingRight">30dp</item>
-        <item name="android:background">@drawable/btn_style_large</item>
-        <item name="android:textSize">30sp</item>
-    </style>
-
-    <style name="ShadowTextStyle.ButtonStyle.Continue.Small">
-        <item name="android:background">@drawable/btn_style_small</item>
-        <item name="android:paddingLeft">15dp</item>
-        <item name="android:paddingRight">15dp</item>
-        <item name="android:textSize">20sp</item>
-    </style>
-
-    <style name="ShadowTextStyle.ButtonStyle.Continue.XLarge">
-        <item name="android:layout_weight">13</item>
-        <item name="android:paddingLeft">45dp</item>
-        <item name="android:paddingRight">45dp</item>
-        <item name="android:background">@drawable/btn_style_xlarge</item>
-        <item name="android:textSize">48sp</item>
-    </style>
-
 </resources>

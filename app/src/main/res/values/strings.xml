@@ -4,6 +4,7 @@
     <string name="settings">Настройки</string>
     <string name="exit">Выход</string>
     <string name="back">Назад</string>
+    <string name="exit_icon" translatable="false">X</string>
     <string name="text_continue">Продолжить</string>
     <string name="level_send">Поздравляем,\nуровень пройден!</string>
     <string name="score">Счёт:</string>

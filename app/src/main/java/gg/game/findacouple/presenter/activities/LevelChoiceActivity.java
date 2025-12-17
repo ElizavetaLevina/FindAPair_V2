@@ -68,7 +68,7 @@ public class LevelChoiceActivity extends BaseActivity {
      */
     private void setupLevelButtons() {
         List<TextView> btnLevels = initializeTextViewList();
-        final int lastAvailableLevel = 90;//gameProgressLogic.getMaxReachedLevel();
+        final int lastAvailableLevel = gameProgressLogic.getMaxReachedLevel();
 
         IntStream.range(0, btnLevels.size())
                 .filter(item -> item < lastAvailableLevel)

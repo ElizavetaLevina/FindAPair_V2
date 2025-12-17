@@ -40,6 +40,9 @@ public class GameActivity extends BaseActivity {
     private static final int FLIP_DELAY = 800;
     private static final int START_DELAY = 2000;
     private static final int CARD_CAMERA_DISTANCE = 8000;
+    private static final float MARGIN_RATIO = 0.02f;
+    private static final float PADDING_RATIO = 0.02f;
+    private static final float TEXT_SIZE_RATIO = 0.5f;
 
     @Inject
     DialogManager dialogManager;
@@ -92,6 +95,7 @@ public class GameActivity extends BaseActivity {
         super.initializeApplication();
         initializeGameBoard();
         startLevel();
+        createAndShowEndDialog();
     }
 
     /**
@@ -242,7 +246,6 @@ public class GameActivity extends BaseActivity {
         flippingCard(SideEnum.BACK_SIDE, result.getSecondCard());
     }
 
-
     /**
      * Переворот карты (на лицевую сторону или рубашку)
      *
@@ -295,7 +298,7 @@ public class GameActivity extends BaseActivity {
      * Создание и показ диалогового окна конца уровня
      */
     private void createAndShowEndDialog() {
-        dialogManager.createEndLevelDialog(
+        var dialog = dialogManager.createEndLevelDialog(
                 controller.getScore(),
                 () -> {
                     playButtonSound();
@@ -305,6 +308,15 @@ public class GameActivity extends BaseActivity {
                     playBackSound();
                     navigateToBackActivity();
                 }
-        ).show();
+        );
+
+        dialog.findViewById(R.id.container).post(() -> {
+            updateTopLeftMargin(MARGIN_RATIO, dialog.findViewById(R.id.btn_close));
+            updateTextSize(TEXT_SIZE_RATIO, dialog.findViewById(R.id.text_score), dialog.findViewById(R.id.score), dialog.findViewById(R.id.btn_continue));
+            updateRightMargin(MARGIN_RATIO, dialog.findViewById(R.id.text_score));
+            updateHorizontalPadding(PADDING_RATIO, dialog.findViewById(R.id.btn_continue));
+        });
+
+        dialog.show();
     }
 }

@@ -16,8 +16,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.yandex.mobile.ads.banner.BannerAdView;
 
-import org.w3c.dom.Text;
-
 import javax.inject.Inject;
 
 import gg.game.findacouple.R;
@@ -197,6 +195,17 @@ public abstract class BaseActivity extends AppCompatActivity {
             var margins = viewSpacingHelper.bottomMargin(marginRatio);
 
             layoutParam.bottomMargin = margins.bottom;
+            view.setLayoutParams(layoutParam);
+        }
+    }
+
+    protected void updateTopLeftMargin(float marginRatio, View... views) {
+        for (View view : views) {
+            var layoutParam = (ConstraintLayout.LayoutParams) view.getLayoutParams();
+            var margins = viewSpacingHelper.topLeftMargin(marginRatio);
+
+            layoutParam.topMargin = margins.top;
+            layoutParam.leftMargin = margins.left;
             view.setLayoutParams(layoutParam);
         }
     }

@@ -141,7 +141,7 @@ public class DialogManager {
      * @param score количество очков
      */
     private void setupScore(Dialog dialog, int score) {
-        TextView textView = dialog.findViewById(R.id.level_score);
+        TextView textView = dialog.findViewById(R.id.score);
         textView.setText(String.valueOf(score));
     }
 }
