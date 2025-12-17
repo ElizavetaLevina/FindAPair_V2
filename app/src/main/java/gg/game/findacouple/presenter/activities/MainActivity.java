@@ -78,16 +78,24 @@ public class MainActivity extends BaseActivity {
     }
 
     /**
-     * Создаёт и отображает диалоговое окно настроек
+     * Создаёт диалоговое окно настроек, настраивает размеры текста, отступов и отображает его
      * Передаёт в DialogManager колбэки для управления звуком и музыкой
      */
     private void createAndShowDialogSettings() {
-        dialogManager.createSettingsDialog(
+        var dialog = dialogManager.createSettingsDialog(
                 audioManager::getMusicResId,
                 audioManager::getSoundResId,
                 audioManager::setMusicEnabled,
                 audioManager::setSoundEnabled,
                 () -> audioManager.playSound(NameSoundEnum.BUTTON_BACK)
-        ).show();
+        );
+
+        dialog.findViewById(R.id.container).post(() -> {
+            updateTopRightMargin(MARGIN_RATIO, dialog.findViewById(R.id.btn_close));
+            updateTextSize(TEXT_SIZE_RATIO, dialog.findViewById(R.id.text_soundEffect), dialog.findViewById(R.id.text_music));
+            updateBottomMargin(MARGIN_RATIO, dialog.findViewById(R.id.text_soundEffect), dialog.findViewById(R.id.text_music));
+        });
+
+        dialog.show();
     }
 }

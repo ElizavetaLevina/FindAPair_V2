@@ -15,8 +15,8 @@ public class MarginDTO {
         return new MarginDTO(0, bottom, 0, 0);
     }
 
-    public static MarginDTO topLeftMargin(int top, int left) {
-        return new MarginDTO(top, 0, left, 0);
+    public static MarginDTO topRightMargin(int top, int right) {
+        return new MarginDTO(top, 0, 0, right);
     }
 
     public static MarginDTO rightMargin(int right) {

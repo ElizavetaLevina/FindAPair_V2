@@ -95,7 +95,6 @@ public class GameActivity extends BaseActivity {
         super.initializeApplication();
         initializeGameBoard();
         startLevel();
-        createAndShowEndDialog();
     }
 
     /**
@@ -295,7 +294,7 @@ public class GameActivity extends BaseActivity {
     }
 
     /**
-     * Создание и показ диалогового окна конца уровня
+     * Создаёт диалоговое окно конца уровня, настраивает размеры текста, отступов и отображает его
      */
     private void createAndShowEndDialog() {
         var dialog = dialogManager.createEndLevelDialog(
@@ -311,7 +310,7 @@ public class GameActivity extends BaseActivity {
         );
 
         dialog.findViewById(R.id.container).post(() -> {
-            updateTopLeftMargin(MARGIN_RATIO, dialog.findViewById(R.id.btn_close));
+            updateTopRightMargin(MARGIN_RATIO, dialog.findViewById(R.id.btn_close));
             updateTextSize(TEXT_SIZE_RATIO, dialog.findViewById(R.id.text_score), dialog.findViewById(R.id.score), dialog.findViewById(R.id.btn_continue));
             updateRightMargin(MARGIN_RATIO, dialog.findViewById(R.id.text_score));
             updateHorizontalPadding(PADDING_RATIO, dialog.findViewById(R.id.btn_continue));

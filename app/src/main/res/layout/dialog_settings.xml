@@ -1,74 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/background_picture"
-    android:orientation="vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="180dp"
-    android:background="@drawable/background_settings"
-    android:layout_gravity="bottom">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <ImageView
+        android:id="@id/background_picture"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:orientation="vertical"
-        android:padding="10dp">
+        android:layout_height="0dp"
+        android:background="@drawable/background_settings"
+        app:layout_constraintHeight_percent="0.23"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:ignore="ContentDescription" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.23"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <TextView
             android:id="@+id/btn_close"
-            style="@style/DialogClose.DialogCloseNormal"
-            tools:ignore="HardcodedText" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            style="@style/AutoSizeText"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/btn_style_bold_normal"
             android:gravity="center"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="15dp"
-            android:orientation="horizontal">
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/text_soundEffect"
-                    android:layout_width="wrap_content"
-                    android:layout_height="51dp"
-                    android:textSize="20sp"
-                    style="@style/ShadowTextStyle"
-                    android:text="@string/soundEffect"/>
-                <ImageView
-                    android:id="@+id/btn_soundEffect"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="5dp"
-                    android:src="@drawable/sound_on"
-                    tools:ignore="ContentDescription" />
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="60dp"
-                android:gravity="center"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/text_music"
-                    android:layout_width="wrap_content"
-                    android:layout_height="51dp"
-                    android:gravity="center"
-                    android:textSize="20sp"
-                    style="@style/ShadowTextStyle"
-                    android:text="@string/music" />
-                <ImageView
-                    android:id="@+id/btn_music"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="5dp"
-                    android:src="@drawable/music_on"
-                    tools:ignore="ContentDescription" />
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-</LinearLayout>
+            android:text="@string/exit_icon"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.1" />
+
+        <TextView
+            android:id="@+id/text_soundEffect"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            style="@style/BtnTextStyle"
+            android:text="@string/soundEffect"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintHeight_percent="0.25"
+            app:layout_constraintStart_toStartOf="@id/btn_soundEffect"
+            app:layout_constraintEnd_toEndOf="@id/btn_soundEffect"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/btn_soundEffect"/>
+
+        <ImageView
+            android:id="@+id/btn_soundEffect"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/sound_on"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintHeight_percent="0.25"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btn_music"
+            app:layout_constraintTop_toBottomOf="@id/text_soundEffect"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/text_music"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            style="@style/BtnTextStyle"
+            android:text="@string/music"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintHeight_percent="0.25"
+            app:layout_constraintStart_toStartOf="@id/btn_music"
+            app:layout_constraintEnd_toEndOf="@id/btn_music"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/btn_music"/>
+
+        <ImageView
+            android:id="@+id/btn_music"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/music_on"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintHeight_percent="0.25"
+            app:layout_constraintStart_toEndOf="@id/btn_soundEffect"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/text_music"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:ignore="ContentDescription" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

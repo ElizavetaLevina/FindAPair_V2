@@ -199,13 +199,18 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
-    protected void updateTopLeftMargin(float marginRatio, View... views) {
+    /**
+     * Обновление внешних отступов сверху и справа
+     * @param marginRatio процент от высоты экрана
+     * @param views массив view
+     */
+    protected void updateTopRightMargin(float marginRatio, View... views) {
         for (View view : views) {
             var layoutParam = (ConstraintLayout.LayoutParams) view.getLayoutParams();
-            var margins = viewSpacingHelper.topLeftMargin(marginRatio);
+            var margins = viewSpacingHelper.topRightMargin(marginRatio);
 
             layoutParam.topMargin = margins.top;
-            layoutParam.leftMargin = margins.left;
+            layoutParam.rightMargin = margins.right;
             view.setLayoutParams(layoutParam);
         }
     }
