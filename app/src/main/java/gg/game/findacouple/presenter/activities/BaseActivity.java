@@ -16,6 +16,8 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.yandex.mobile.ads.banner.BannerAdView;
 
+import java.util.List;
+
 import javax.inject.Inject;
 
 import gg.game.findacouple.R;
@@ -211,6 +213,20 @@ public abstract class BaseActivity extends AppCompatActivity {
 
             layoutParam.topMargin = margins.top;
             layoutParam.rightMargin = margins.right;
+            view.setLayoutParams(layoutParam);
+        }
+    }
+
+    /**
+     * Обновление внешнего отступа сверху у списка TextView
+     * @param margin отступ
+     * @param views список TextView
+     */
+    protected void updateTopMarginForTextViews(int margin, List<TextView> views) {
+        for (View view : views) {
+            var layoutParam = (ConstraintLayout.LayoutParams) view.getLayoutParams();
+
+            layoutParam.topMargin = margin;
             view.setLayoutParams(layoutParam);
         }
     }

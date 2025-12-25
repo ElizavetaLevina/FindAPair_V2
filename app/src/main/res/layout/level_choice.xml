@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ImageView
+        android:id="@+id/background_picture"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/background_main"
+        tools:ignore="ContentDescription" />
+    
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.12"
+        app:layout_constraintWidth_percent="0.9"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_container"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/btn_back"
+            style="@style/ButtonNavigation"
+            android:text="@string/back"
+            app:layout_constraintHeight_percent="0.55"
+            app:layout_constraintDimensionRatio="30:10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+        
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottom_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintHeight_percent="0.88"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_container"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ScrollView
+            android:id="@+id/scroll"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintWidth_percent="0.9"
+            app:layout_constraintHeight_percent="0.85"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/buttons_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="invisible">
+
+                <TextView
+                    android:id="@+id/level1"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintBottom_toTopOf="@id/level6"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toStartOf="@id/level2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.16" />
+
+                <TextView
+                    android:id="@+id/level2"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level1"
+                    app:layout_constraintEnd_toStartOf="@id/level3"
+                    app:layout_constraintTop_toTopOf="@id/level1"
+                    app:layout_constraintBottom_toBottomOf="@id/level1"/>
+
+                <TextView
+                    android:id="@+id/level3"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level2"
+                    app:layout_constraintEnd_toStartOf="@id/level4"
+                    app:layout_constraintTop_toTopOf="@id/level1"
+                    app:layout_constraintBottom_toBottomOf="@id/level1"/>
+
+                <TextView
+                    android:id="@+id/level4"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level3"
+                    app:layout_constraintEnd_toStartOf="@id/level5"
+                    app:layout_constraintTop_toTopOf="@id/level1"
+                    app:layout_constraintBottom_toBottomOf="@id/level1"/>
+
+                <TextView
+                    android:id="@+id/level5"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level4"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level1"
+                    app:layout_constraintBottom_toBottomOf="@id/level1"/>
+
+                <TextView
+                    android:id="@+id/level6"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level7"
+                    app:layout_constraintTop_toBottomOf="@id/level1"
+                    app:layout_constraintBottom_toTopOf="@id/level11"/>
+
+                <TextView
+                    android:id="@+id/level7"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level6"
+                    app:layout_constraintEnd_toStartOf="@id/level8"
+                    app:layout_constraintTop_toTopOf="@id/level6"
+                    app:layout_constraintBottom_toBottomOf="@id/level6"/>
+
+                <TextView
+                    android:id="@+id/level8"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level7"
+                    app:layout_constraintEnd_toStartOf="@id/level9"
+                    app:layout_constraintTop_toTopOf="@id/level6"
+                    app:layout_constraintBottom_toBottomOf="@id/level6"/>
+
+                <TextView
+                    android:id="@+id/level9"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level8"
+                    app:layout_constraintEnd_toStartOf="@id/level10"
+                    app:layout_constraintTop_toTopOf="@id/level6"
+                    app:layout_constraintBottom_toBottomOf="@id/level6"/>
+
+                <TextView
+                    android:id="@+id/level10"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level9"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level6"
+                    app:layout_constraintBottom_toBottomOf="@id/level6"/>
+
+                <TextView
+                    android:id="@+id/level11"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level12"
+                    app:layout_constraintTop_toBottomOf="@id/level6"
+                    app:layout_constraintBottom_toTopOf="@id/level16"/>
+
+                <TextView
+                    android:id="@+id/level12"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level11"
+                    app:layout_constraintEnd_toStartOf="@id/level13"
+                    app:layout_constraintTop_toTopOf="@id/level11"
+                    app:layout_constraintBottom_toBottomOf="@id/level11"/>
+
+                <TextView
+                    android:id="@+id/level13"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level12"
+                    app:layout_constraintEnd_toStartOf="@id/level14"
+                    app:layout_constraintTop_toTopOf="@id/level11"
+                    app:layout_constraintBottom_toBottomOf="@id/level11"/>
+
+                <TextView
+                    android:id="@+id/level14"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level13"
+                    app:layout_constraintEnd_toStartOf="@id/level15"
+                    app:layout_constraintTop_toTopOf="@id/level11"
+                    app:layout_constraintBottom_toBottomOf="@id/level11"/>
+
+                <TextView
+                    android:id="@+id/level15"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level14"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level11"
+                    app:layout_constraintBottom_toBottomOf="@id/level11"/>
+
+                <TextView
+                    android:id="@+id/level16"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level17"
+                    app:layout_constraintTop_toBottomOf="@id/level11"
+                    app:layout_constraintBottom_toTopOf="@id/level21"/>
+
+                <TextView
+                    android:id="@+id/level17"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level16"
+                    app:layout_constraintEnd_toStartOf="@id/level18"
+                    app:layout_constraintTop_toTopOf="@id/level16"
+                    app:layout_constraintBottom_toBottomOf="@id/level16"/>
+
+                <TextView
+                    android:id="@+id/level18"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level17"
+                    app:layout_constraintEnd_toStartOf="@id/level19"
+                    app:layout_constraintTop_toTopOf="@id/level16"
+                    app:layout_constraintBottom_toBottomOf="@id/level16"/>
+
+                <TextView
+                    android:id="@+id/level19"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level18"
+                    app:layout_constraintEnd_toStartOf="@id/level20"
+                    app:layout_constraintTop_toTopOf="@id/level16"
+                    app:layout_constraintBottom_toBottomOf="@id/level16"/>
+
+                <TextView
+                    android:id="@+id/level20"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level19"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level16"
+                    app:layout_constraintBottom_toBottomOf="@id/level16"/>
+
+                <TextView
+                    android:id="@+id/level21"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level22"
+                    app:layout_constraintTop_toBottomOf="@id/level16"
+                    app:layout_constraintBottom_toTopOf="@id/level26"/>
+
+                <TextView
+                    android:id="@+id/level22"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level21"
+                    app:layout_constraintEnd_toStartOf="@id/level23"
+                    app:layout_constraintTop_toTopOf="@id/level21"
+                    app:layout_constraintBottom_toBottomOf="@id/level21"/>
+
+                <TextView
+                    android:id="@+id/level23"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level22"
+                    app:layout_constraintEnd_toStartOf="@id/level24"
+                    app:layout_constraintTop_toTopOf="@id/level21"
+                    app:layout_constraintBottom_toBottomOf="@id/level21"/>
+
+                <TextView
+                    android:id="@+id/level24"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level23"
+                    app:layout_constraintEnd_toStartOf="@id/level25"
+                    app:layout_constraintTop_toTopOf="@id/level21"
+                    app:layout_constraintBottom_toBottomOf="@id/level21"/>
+
+                <TextView
+                    android:id="@+id/level25"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level24"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level21"
+                    app:layout_constraintBottom_toBottomOf="@id/level21"/>
+
+                <TextView
+                    android:id="@+id/level26"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level27"
+                    app:layout_constraintTop_toBottomOf="@id/level21"
+                    app:layout_constraintBottom_toTopOf="@id/level31"/>
+
+                <TextView
+                    android:id="@+id/level27"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level26"
+                    app:layout_constraintEnd_toStartOf="@id/level28"
+                    app:layout_constraintTop_toTopOf="@id/level26"
+                    app:layout_constraintBottom_toBottomOf="@id/level26"/>
+
+                <TextView
+                    android:id="@+id/level28"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level27"
+                    app:layout_constraintEnd_toStartOf="@id/level29"
+                    app:layout_constraintTop_toTopOf="@id/level26"
+                    app:layout_constraintBottom_toBottomOf="@id/level26"/>
+
+                <TextView
+                    android:id="@+id/level29"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level28"
+                    app:layout_constraintEnd_toStartOf="@id/level30"
+                    app:layout_constraintTop_toTopOf="@id/level26"
+                    app:layout_constraintBottom_toBottomOf="@id/level26"/>
+
+                <TextView
+                    android:id="@+id/level30"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level29"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level26"
+                    app:layout_constraintBottom_toBottomOf="@id/level26"/>
+
+                <TextView
+                    android:id="@+id/level31"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level32"
+                    app:layout_constraintTop_toBottomOf="@id/level26"
+                    app:layout_constraintBottom_toTopOf="@id/level36"/>
+
+                <TextView
+                    android:id="@+id/level32"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level31"
+                    app:layout_constraintEnd_toStartOf="@id/level33"
+                    app:layout_constraintTop_toTopOf="@id/level31"
+                    app:layout_constraintBottom_toBottomOf="@id/level31"/>
+
+                <TextView
+                    android:id="@+id/level33"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level32"
+                    app:layout_constraintEnd_toStartOf="@id/level34"
+                    app:layout_constraintTop_toTopOf="@id/level31"
+                    app:layout_constraintBottom_toBottomOf="@id/level31"/>
+
+                <TextView
+                    android:id="@+id/level34"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level33"
+                    app:layout_constraintEnd_toStartOf="@id/level35"
+                    app:layout_constraintTop_toTopOf="@id/level31"
+                    app:layout_constraintBottom_toBottomOf="@id/level31"/>
+
+                <TextView
+                    android:id="@+id/level35"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level34"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level31"
+                    app:layout_constraintBottom_toBottomOf="@id/level31"/>
+
+                <TextView
+                    android:id="@+id/level36"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level37"
+                    app:layout_constraintTop_toBottomOf="@id/level31"
+                    app:layout_constraintBottom_toTopOf="@id/level41"/>
+
+                <TextView
+                    android:id="@+id/level37"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level36"
+                    app:layout_constraintEnd_toStartOf="@id/level38"
+                    app:layout_constraintTop_toTopOf="@id/level36"
+                    app:layout_constraintBottom_toBottomOf="@id/level36"/>
+
+                <TextView
+                    android:id="@+id/level38"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level37"
+                    app:layout_constraintEnd_toStartOf="@id/level39"
+                    app:layout_constraintTop_toTopOf="@id/level36"
+                    app:layout_constraintBottom_toBottomOf="@id/level36"/>
+
+                <TextView
+                    android:id="@+id/level39"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level38"
+                    app:layout_constraintEnd_toStartOf="@id/level40"
+                    app:layout_constraintTop_toTopOf="@id/level36"
+                    app:layout_constraintBottom_toBottomOf="@id/level36"/>
+
+                <TextView
+                    android:id="@+id/level40"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level39"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level36"
+                    app:layout_constraintBottom_toBottomOf="@id/level36"/>
+
+                <TextView
+                    android:id="@+id/level41"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level42"
+                    app:layout_constraintTop_toBottomOf="@id/level36"
+                    app:layout_constraintBottom_toTopOf="@id/level46"/>
+
+                <TextView
+                    android:id="@+id/level42"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level41"
+                    app:layout_constraintEnd_toStartOf="@id/level43"
+                    app:layout_constraintTop_toTopOf="@id/level41"
+                    app:layout_constraintBottom_toBottomOf="@id/level41"/>
+
+                <TextView
+                    android:id="@+id/level43"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level42"
+                    app:layout_constraintEnd_toStartOf="@id/level44"
+                    app:layout_constraintTop_toTopOf="@id/level41"
+                    app:layout_constraintBottom_toBottomOf="@id/level41"/>
+
+                <TextView
+                    android:id="@+id/level44"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level43"
+                    app:layout_constraintEnd_toStartOf="@id/level45"
+                    app:layout_constraintTop_toTopOf="@id/level41"
+                    app:layout_constraintBottom_toBottomOf="@id/level41"/>
+
+                <TextView
+                    android:id="@+id/level45"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level44"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level41"
+                    app:layout_constraintBottom_toBottomOf="@id/level41"/>
+
+                <TextView
+                    android:id="@+id/level46"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level47"
+                    app:layout_constraintTop_toBottomOf="@id/level41"
+                    app:layout_constraintBottom_toTopOf="@id/level51"/>
+
+                <TextView
+                    android:id="@+id/level47"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level46"
+                    app:layout_constraintEnd_toStartOf="@id/level48"
+                    app:layout_constraintTop_toTopOf="@id/level46"
+                    app:layout_constraintBottom_toBottomOf="@id/level46"/>
+
+                <TextView
+                    android:id="@+id/level48"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level47"
+                    app:layout_constraintEnd_toStartOf="@id/level49"
+                    app:layout_constraintTop_toTopOf="@id/level46"
+                    app:layout_constraintBottom_toBottomOf="@id/level46"/>
+
+                <TextView
+                    android:id="@+id/level49"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level48"
+                    app:layout_constraintEnd_toStartOf="@id/level50"
+                    app:layout_constraintTop_toTopOf="@id/level46"
+                    app:layout_constraintBottom_toBottomOf="@id/level46"/>
+
+                <TextView
+                    android:id="@+id/level50"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level49"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level46"
+                    app:layout_constraintBottom_toBottomOf="@id/level46"/>
+
+                <TextView
+                    android:id="@+id/level51"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level52"
+                    app:layout_constraintTop_toBottomOf="@id/level46"
+                    app:layout_constraintBottom_toTopOf="@id/level56"/>
+
+                <TextView
+                    android:id="@+id/level52"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level51"
+                    app:layout_constraintEnd_toStartOf="@id/level53"
+                    app:layout_constraintTop_toTopOf="@id/level51"
+                    app:layout_constraintBottom_toBottomOf="@id/level51"/>
+
+                <TextView
+                    android:id="@+id/level53"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level52"
+                    app:layout_constraintEnd_toStartOf="@id/level54"
+                    app:layout_constraintTop_toTopOf="@id/level51"
+                    app:layout_constraintBottom_toBottomOf="@id/level51"/>
+
+                <TextView
+                    android:id="@+id/level54"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level53"
+                    app:layout_constraintEnd_toStartOf="@id/level55"
+                    app:layout_constraintTop_toTopOf="@id/level51"
+                    app:layout_constraintBottom_toBottomOf="@id/level51"/>
+
+                <TextView
+                    android:id="@+id/level55"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level54"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level51"
+                    app:layout_constraintBottom_toBottomOf="@id/level51"/>
+
+                <TextView
+                    android:id="@+id/level56"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level57"
+                    app:layout_constraintTop_toBottomOf="@id/level51"
+                    app:layout_constraintBottom_toTopOf="@id/level61"/>
+
+                <TextView
+                    android:id="@+id/level57"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level56"
+                    app:layout_constraintEnd_toStartOf="@id/level58"
+                    app:layout_constraintTop_toTopOf="@id/level56"
+                    app:layout_constraintBottom_toBottomOf="@id/level56"/>
+
+                <TextView
+                    android:id="@+id/level58"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level57"
+                    app:layout_constraintEnd_toStartOf="@id/level59"
+                    app:layout_constraintTop_toTopOf="@id/level56"
+                    app:layout_constraintBottom_toBottomOf="@id/level56"/>
+
+                <TextView
+                    android:id="@+id/level59"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level58"
+                    app:layout_constraintEnd_toStartOf="@id/level60"
+                    app:layout_constraintTop_toTopOf="@id/level56"
+                    app:layout_constraintBottom_toBottomOf="@id/level56"/>
+
+                <TextView
+                    android:id="@+id/level60"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level59"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level56"
+                    app:layout_constraintBottom_toBottomOf="@id/level56"/>
+
+                <TextView
+                    android:id="@+id/level61"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level62"
+                    app:layout_constraintTop_toBottomOf="@id/level56"
+                    app:layout_constraintBottom_toTopOf="@id/level66"/>
+
+                <TextView
+                    android:id="@+id/level62"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level61"
+                    app:layout_constraintEnd_toStartOf="@id/level63"
+                    app:layout_constraintTop_toTopOf="@id/level61"
+                    app:layout_constraintBottom_toBottomOf="@id/level61"/>
+
+                <TextView
+                    android:id="@+id/level63"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level62"
+                    app:layout_constraintEnd_toStartOf="@id/level64"
+                    app:layout_constraintTop_toTopOf="@id/level61"
+                    app:layout_constraintBottom_toBottomOf="@id/level61"/>
+
+                <TextView
+                    android:id="@+id/level64"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level63"
+                    app:layout_constraintEnd_toStartOf="@id/level65"
+                    app:layout_constraintTop_toTopOf="@id/level61"
+                    app:layout_constraintBottom_toBottomOf="@id/level61"/>
+
+                <TextView
+                    android:id="@+id/level65"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level64"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level61"
+                    app:layout_constraintBottom_toBottomOf="@id/level61"/>
+
+                <TextView
+                    android:id="@+id/level66"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level67"
+                    app:layout_constraintTop_toBottomOf="@id/level61"
+                    app:layout_constraintBottom_toTopOf="@id/level71"/>
+
+                <TextView
+                    android:id="@+id/level67"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level66"
+                    app:layout_constraintEnd_toStartOf="@id/level68"
+                    app:layout_constraintTop_toTopOf="@id/level66"
+                    app:layout_constraintBottom_toBottomOf="@id/level66"/>
+
+                <TextView
+                    android:id="@+id/level68"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level67"
+                    app:layout_constraintEnd_toStartOf="@id/level69"
+                    app:layout_constraintTop_toTopOf="@id/level66"
+                    app:layout_constraintBottom_toBottomOf="@id/level66"/>
+
+                <TextView
+                    android:id="@+id/level69"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level68"
+                    app:layout_constraintEnd_toStartOf="@id/level70"
+                    app:layout_constraintTop_toTopOf="@id/level66"
+                    app:layout_constraintBottom_toBottomOf="@id/level66"/>
+
+                <TextView
+                    android:id="@+id/level70"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level69"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level66"
+                    app:layout_constraintBottom_toBottomOf="@id/level66"/>
+
+                <TextView
+                    android:id="@+id/level71"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level72"
+                    app:layout_constraintTop_toBottomOf="@id/level66"
+                    app:layout_constraintBottom_toTopOf="@id/level76"/>
+
+                <TextView
+                    android:id="@+id/level72"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level71"
+                    app:layout_constraintEnd_toStartOf="@id/level73"
+                    app:layout_constraintTop_toTopOf="@id/level71"
+                    app:layout_constraintBottom_toBottomOf="@id/level71"/>
+
+                <TextView
+                    android:id="@+id/level73"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level72"
+                    app:layout_constraintEnd_toStartOf="@id/level74"
+                    app:layout_constraintTop_toTopOf="@id/level71"
+                    app:layout_constraintBottom_toBottomOf="@id/level71"/>
+
+                <TextView
+                    android:id="@+id/level74"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level73"
+                    app:layout_constraintEnd_toStartOf="@id/level75"
+                    app:layout_constraintTop_toTopOf="@id/level71"
+                    app:layout_constraintBottom_toBottomOf="@id/level71"/>
+
+                <TextView
+                    android:id="@+id/level75"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level74"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level71"
+                    app:layout_constraintBottom_toBottomOf="@id/level71"/>
+
+                <TextView
+                    android:id="@+id/level76"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level77"
+                    app:layout_constraintTop_toBottomOf="@id/level71"
+                    app:layout_constraintBottom_toTopOf="@id/level81"/>
+
+                <TextView
+                    android:id="@+id/level77"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level76"
+                    app:layout_constraintEnd_toStartOf="@id/level78"
+                    app:layout_constraintTop_toTopOf="@id/level76"
+                    app:layout_constraintBottom_toBottomOf="@id/level76"/>
+
+                <TextView
+                    android:id="@+id/level78"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level77"
+                    app:layout_constraintEnd_toStartOf="@id/level79"
+                    app:layout_constraintTop_toTopOf="@id/level76"
+                    app:layout_constraintBottom_toBottomOf="@id/level76"/>
+
+                <TextView
+                    android:id="@+id/level79"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level78"
+                    app:layout_constraintEnd_toStartOf="@id/level80"
+                    app:layout_constraintTop_toTopOf="@id/level76"
+                    app:layout_constraintBottom_toBottomOf="@id/level76"/>
+
+                <TextView
+                    android:id="@+id/level80"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level79"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level76"
+                    app:layout_constraintBottom_toBottomOf="@id/level76"/>
+
+                <TextView
+                    android:id="@+id/level81"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level82"
+                    app:layout_constraintTop_toBottomOf="@id/level76"
+                    app:layout_constraintBottom_toTopOf="@id/level86"/>
+
+                <TextView
+                    android:id="@+id/level82"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level81"
+                    app:layout_constraintEnd_toStartOf="@id/level83"
+                    app:layout_constraintTop_toTopOf="@id/level81"
+                    app:layout_constraintBottom_toBottomOf="@id/level81"/>
+
+                <TextView
+                    android:id="@+id/level83"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level82"
+                    app:layout_constraintEnd_toStartOf="@id/level84"
+                    app:layout_constraintTop_toTopOf="@id/level81"
+                    app:layout_constraintBottom_toBottomOf="@id/level81"/>
+
+                <TextView
+                    android:id="@+id/level84"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level83"
+                    app:layout_constraintEnd_toStartOf="@id/level85"
+                    app:layout_constraintTop_toTopOf="@id/level81"
+                    app:layout_constraintBottom_toBottomOf="@id/level81"/>
+
+                <TextView
+                    android:id="@+id/level85"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level84"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level81"
+                    app:layout_constraintBottom_toBottomOf="@id/level81"/>
+
+                <TextView
+                    android:id="@+id/level86"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/level87"
+                    app:layout_constraintTop_toBottomOf="@id/level81"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+
+                <TextView
+                    android:id="@+id/level87"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level86"
+                    app:layout_constraintEnd_toStartOf="@id/level88"
+                    app:layout_constraintTop_toTopOf="@id/level86"
+                    app:layout_constraintBottom_toBottomOf="@id/level86"/>
+
+                <TextView
+                    android:id="@+id/level88"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level87"
+                    app:layout_constraintEnd_toStartOf="@id/level89"
+                    app:layout_constraintTop_toTopOf="@id/level86"
+                    app:layout_constraintBottom_toBottomOf="@id/level86"/>
+
+                <TextView
+                    android:id="@+id/level89"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level88"
+                    app:layout_constraintEnd_toStartOf="@id/level90"
+                    app:layout_constraintTop_toTopOf="@id/level86"
+                    app:layout_constraintBottom_toBottomOf="@id/level86"/>
+
+                <TextView
+                    android:id="@+id/level90"
+                    style="@style/ButtonNumberLevel"
+                    app:layout_constraintWidth_percent="0.16"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintStart_toEndOf="@id/level89"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/level86"
+                    app:layout_constraintBottom_toBottomOf="parent"/>
+                
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </ScrollView>
+
+        <com.yandex.mobile.ads.banner.BannerAdView
+            android:id="@+id/banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:ignore="MissingConstraints" />
+        
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

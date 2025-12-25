@@ -2,6 +2,7 @@ package gg.game.findacouple.presenter.activities;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.TextView;
 
 import java.util.List;
@@ -30,12 +31,25 @@ public class LevelChoiceActivity extends BaseActivity {
     GameProgressLogic gameProgressLogic;
     @Inject
     GameLevelRepository gameLevelRepository;
+    private List<TextView> btnLevels;
+    private boolean startActivity = true;
+    private static final float PADDING_RATIO = 0.02f;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.game_level);
+        setContentView(R.layout.level_choice);
         initializeApplication();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus || !startActivity) return;
+
+        updateHorizontalPadding(PADDING_RATIO, findViewById(R.id.btn_back));
+        updateMarginsForButtons();
+        showLayout();
     }
 
     @Override
@@ -67,7 +81,7 @@ public class LevelChoiceActivity extends BaseActivity {
      * - Блокирует недоступные уровни
      */
     private void setupLevelButtons() {
-        List<TextView> btnLevels = initializeTextViewList();
+        btnLevels = initializeTextViewList();
         final int lastAvailableLevel = gameProgressLogic.getMaxReachedLevel();
 
         IntStream.range(0, btnLevels.size())
@@ -99,13 +113,36 @@ public class LevelChoiceActivity extends BaseActivity {
 
     /**
      * Создаёт список проинициализированных TextView для кнопок уровней
-     * Генерирует имя ресурса по шаблону: "textView" + номер уровня (начиная с 1)
+     * Генерирует имя ресурса по шаблону: "level" + номер уровня (начиная с 1)
      *
      * @return список проинициализированных TextView элементов для уровней
      */
     private List<TextView> initializeTextViewList() {
         return IntStream.range(0, gameLevelRepository.getCountLevels())
-                .mapToObj(i -> (TextView) findViewById(initializeView("textView", "", i + 1)))
+                .mapToObj(i -> (TextView) findViewById(initializeView("level", "", i + 1)))
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Установка отступов между элементами рядами кнопок
+     */
+    private void updateMarginsForButtons() {
+        var margin = btnLevels.get(1).getLeft() - btnLevels.get(0).getRight();
+        var btnForMargin = IntStream.range(0, btnLevels.size())
+                .filter(i -> i != 0 && i % 5 == 0)
+                .mapToObj(btnLevels::get)
+                .toList();
+        updateTopMarginForTextViews(margin, btnForMargin);
+    }
+
+    /**
+     * Показ игрового поля
+     */
+    private void showLayout() {
+        var layout = findViewById(R.id.buttons_container);
+        layout.post(() -> {
+            layout.setVisibility(View.VISIBLE);
+            startActivity = false;
+        });
     }
 }
