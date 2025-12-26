@@ -28,7 +28,7 @@
             android:id="@+id/btn_back"
             style="@style/ButtonNavigation"
             android:text="@string/back"
-            app:layout_constraintHeight_percent="0.55"
+            app:layout_constraintWidth_percent="0.38"
             app:layout_constraintDimensionRatio="30:10"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"

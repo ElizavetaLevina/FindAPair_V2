@@ -7,6 +7,7 @@ import android.widget.TextView;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -48,6 +49,7 @@ public class LevelChoiceActivity extends BaseActivity {
         if (!hasFocus || !startActivity) return;
 
         updateHorizontalPadding(PADDING_RATIO, findViewById(R.id.btn_back));
+        updateTextSizeButtons();
         updateMarginsForButtons();
         showLayout();
     }
@@ -85,7 +87,7 @@ public class LevelChoiceActivity extends BaseActivity {
         final int lastAvailableLevel = gameProgressLogic.getMaxReachedLevel();
 
         IntStream.range(0, btnLevels.size())
-                .filter(item -> item < lastAvailableLevel)
+                //.filter(item -> item < lastAvailableLevel)
                 .forEach(item -> {
                     onClick(btnLevels.get(item), item + 1);
                     btnLevels.get(item).setText(String.format(Locale.getDefault(), "%d", item + 1));
@@ -124,15 +126,20 @@ public class LevelChoiceActivity extends BaseActivity {
     }
 
     /**
-     * Установка отступов между элементами рядами кнопок
+     * Устанавливает размер текста для кнопок с уровнями на основе размера текста кнопки "Назад"
+     */
+    private void updateTextSizeButtons() {
+        var textSize = ((TextView) findViewById(R.id.btn_back)).getTextSize();
+        updateTextSizeFixed(textSize, btnLevels);
+    }
+
+    /**
+     * Установка отступов между элементами в рядах кнопок
      */
     private void updateMarginsForButtons() {
         var margin = btnLevels.get(1).getLeft() - btnLevels.get(0).getRight();
-        var btnForMargin = IntStream.range(0, btnLevels.size())
-                .filter(i -> i != 0 && i % 5 == 0)
-                .mapToObj(btnLevels::get)
-                .toList();
-        updateTopMarginForTextViews(margin, btnForMargin);
+        Predicate<Integer> filter = index -> index != 0 && index % 5 == 0;
+        updateTopMarginForTextViews(margin, filterByIndex(btnLevels, filter));
     }
 
     /**

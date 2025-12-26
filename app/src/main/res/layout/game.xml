@@ -1,0 +1,587 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/background_level"
+        tools:ignore="ContentDescription" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/bottom_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.14"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.9">
+
+        <TextView
+            android:id="@+id/btn_back"
+            style="@style/ButtonNavigation"
+            android:text="@string/back"
+            app:layout_constraintBottom_toTopOf="@id/text_score"
+            app:layout_constraintDimensionRatio="30:10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.38" />
+
+        <TextView
+            android:id="@+id/number_level"
+            style="@style/ShadowTextStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:text="@string/level"
+            app:layout_constraintBottom_toBottomOf="@id/btn_back"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/btn_back" />
+
+        <TextView
+            android:id="@+id/text_score"
+            style="@style/ShadowTextStyle.ScoreInLevel"
+            android:layout_marginEnd="5dp"
+            android:text="@string/score"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/score"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_back" />
+
+        <TextView
+            android:id="@+id/score"
+            style="@style/ShadowTextStyle.ScoreInLevel"
+            android:text="0"
+            app:layout_constraintBottom_toBottomOf="@id/text_score"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/text_score"
+            app:layout_constraintTop_toTopOf="@id/text_score" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottom_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.86"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_container">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cards_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="invisible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.84"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/card1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toTopOf="@id/card5"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card2"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/card2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card1"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card3"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card1"
+                app:layout_constraintTop_toTopOf="@id/card1" />
+
+            <ImageView
+                android:id="@+id/card3"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card2"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card4"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card2" />
+
+            <ImageView
+                android:id="@+id/card4"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card2"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card3" />
+
+            <ImageView
+                android:id="@+id/card5"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toTopOf="@id/card9"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card6"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card1" />
+
+            <ImageView
+                android:id="@+id/card6"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card5"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card7"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card5"
+                app:layout_constraintTop_toTopOf="@id/card5" />
+
+            <ImageView
+                android:id="@+id/card7"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card5"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card8"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card6"
+                app:layout_constraintTop_toTopOf="@id/card5" />
+
+            <ImageView
+                android:id="@+id/card8"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card6"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card7"
+                app:layout_constraintTop_toTopOf="@id/card5" />
+
+            <ImageView
+                android:id="@+id/card9"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toTopOf="@id/card13"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card10"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card5" />
+
+            <ImageView
+                android:id="@+id/card10"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card9"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card11"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card9"
+                app:layout_constraintTop_toTopOf="@id/card9" />
+
+            <ImageView
+                android:id="@+id/card11"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card9"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card12"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card10"
+                app:layout_constraintTop_toTopOf="@id/card9" />
+
+            <ImageView
+                android:id="@+id/card12"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card9"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card11"
+                app:layout_constraintTop_toTopOf="@id/card9" />
+
+            <ImageView
+                android:id="@+id/card13"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toTopOf="@id/card17"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card14"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card9" />
+
+            <ImageView
+                android:id="@+id/card14"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card13"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card15"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card13"
+                app:layout_constraintTop_toTopOf="@id/card13" />
+
+            <ImageView
+                android:id="@+id/card15"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card13"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card16"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card14"
+                app:layout_constraintTop_toTopOf="@id/card13" />
+
+            <ImageView
+                android:id="@+id/card16"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card13"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card15"
+                app:layout_constraintTop_toTopOf="@id/card13" />
+
+            <ImageView
+                android:id="@+id/card17"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card18"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card13" />
+
+            <ImageView
+                android:id="@+id/card18"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card17"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card19"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card17"
+                app:layout_constraintTop_toTopOf="@id/card17" />
+
+            <ImageView
+                android:id="@+id/card19"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card17"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card20"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card18"
+                app:layout_constraintTop_toTopOf="@id/card17" />
+
+            <ImageView
+                android:id="@+id/card20"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_front_description"
+                app:layout_constraintBottom_toBottomOf="@id/card17"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card19"
+                app:layout_constraintTop_toTopOf="@id/card17" />
+
+            <ImageView
+                android:id="@+id/card1_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toTopOf="@id/card5_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card2_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/card2_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card1_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card3_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card1_background"
+                app:layout_constraintTop_toTopOf="@id/card1_background" />
+
+            <ImageView
+                android:id="@+id/card3_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card2_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card4_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card2_background" />
+
+            <ImageView
+                android:id="@+id/card4_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card2_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card3_background" />
+
+            <ImageView
+                android:id="@+id/card5_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toTopOf="@id/card9_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card6_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card1_background" />
+
+            <ImageView
+                android:id="@+id/card6_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card5_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card7_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card5_background"
+                app:layout_constraintTop_toTopOf="@id/card5_background" />
+
+            <ImageView
+                android:id="@+id/card7_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card5_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card8_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card6_background"
+                app:layout_constraintTop_toTopOf="@id/card5_background" />
+
+            <ImageView
+                android:id="@+id/card8_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card6_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card7_background"
+                app:layout_constraintTop_toTopOf="@id/card5_background" />
+
+            <ImageView
+                android:id="@+id/card9_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toTopOf="@id/card13_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card10_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card5_background" />
+
+            <ImageView
+                android:id="@+id/card10_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card11_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card9_background"
+                app:layout_constraintTop_toTopOf="@id/card9_background" />
+
+            <ImageView
+                android:id="@+id/card11_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card12_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card10_background"
+                app:layout_constraintTop_toTopOf="@id/card9_background" />
+
+            <ImageView
+                android:id="@+id/card12_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card11_background"
+                app:layout_constraintTop_toTopOf="@id/card9_background" />
+
+            <ImageView
+                android:id="@+id/card13_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toTopOf="@id/card17_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card14_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card9_background" />
+
+            <ImageView
+                android:id="@+id/card14_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card15_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card13_background"
+                app:layout_constraintTop_toTopOf="@id/card13_background" />
+
+            <ImageView
+                android:id="@+id/card15_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card16_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card14_background"
+                app:layout_constraintTop_toTopOf="@id/card13_background" />
+
+            <ImageView
+                android:id="@+id/card16_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card15_background"
+                app:layout_constraintTop_toTopOf="@id/card13_background" />
+
+            <ImageView
+                android:id="@+id/card17_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card18_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card13_background" />
+
+            <ImageView
+                android:id="@+id/card18_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card19_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card17_background"
+                app:layout_constraintTop_toTopOf="@id/card17_background" />
+
+            <ImageView
+                android:id="@+id/card19_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toStartOf="@id/card20_background"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card18_background"
+                app:layout_constraintTop_toTopOf="@id/card17_background" />
+
+            <ImageView
+                android:id="@+id/card20_background"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:contentDescription="@string/card_back_description"
+                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                app:layout_constraintDimensionRatio="145:224"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintStart_toEndOf="@id/card19_background"
+                app:layout_constraintTop_toTopOf="@id/card17_background" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.yandex.mobile.ads.banner.BannerAdView
+            android:id="@+id/banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="MissingConstraints" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

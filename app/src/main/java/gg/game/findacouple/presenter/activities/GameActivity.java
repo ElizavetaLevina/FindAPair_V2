@@ -1,15 +1,19 @@
 package gg.game.findacouple.presenter.activities;
 
+import static android.view.View.VISIBLE;
+
 import android.animation.AnimatorSet;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -24,6 +28,7 @@ import gg.game.findacouple.data.enums.StatusGameEnum;
 import gg.game.findacouple.domain.logic.GameProgressLogic;
 import gg.game.findacouple.domain.managers.AnimationManager;
 import gg.game.findacouple.domain.managers.DialogManager;
+import gg.game.findacouple.domain.utils.Constants;
 import gg.game.findacouple.presenter.controllers.GameController;
 
 /**
@@ -54,7 +59,7 @@ public class GameActivity extends BaseActivity {
     GameController controller;
 
     private Handler handler;
-    private boolean openCard = false;
+    private boolean openCard = false, startActivity = true;
     private int currentLevel;
 
     private List<ImageView> cardsFront = new ArrayList<>();
@@ -64,8 +69,19 @@ public class GameActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.universal);
+        setContentView(R.layout.game);
         initializeApplication();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+
+        if(!hasFocus && !startActivity) return;
+
+        updateTextSizeForInterface();
+        updateLeftMarginsForCards();
+        showLayout();
     }
 
     @Override
@@ -159,7 +175,7 @@ public class GameActivity extends BaseActivity {
 
         for (int i = 0; i < backgroundsCard.size(); i++) {
             if (backgroundsCard.get(i) != 0) {
-                cardsBack.get(i).setVisibility(View.VISIBLE);
+                cardsBack.get(i).setVisibility(VISIBLE);
                 cardsBack.get(i).setImageResource(cardBack);
                 cardsBack.get(i).setCameraDistance(CARD_CAMERA_DISTANCE * scale);
                 cardsFront.get(i).setCameraDistance(CARD_CAMERA_DISTANCE * scale);
@@ -317,5 +333,37 @@ public class GameActivity extends BaseActivity {
         });
 
         dialog.show();
+    }
+
+    /**
+     * Устанавливает размер текста для игрового интерфейса на основе размера текста кнопки "Назад"
+     */
+    private void updateTextSizeForInterface() {
+        var textSize = ((TextView)findViewById(R.id.btn_back)).getTextSize();
+        updateTextSizeFixed(textSize, (TextView)findViewById(R.id.number_level));
+        updateTextSizeFixed(textSize * 0.8f, findViewById(R.id.text_score), findViewById(R.id.score));
+    }
+
+    /**
+     * Установка отступов между картами в строке
+     */
+    private void updateLeftMarginsForCards() {
+        var margin = cardsFront.get(4).getTop() - cardsFront.get(0).getBottom();
+        Log.d(Constants.TAG, "Margin: " + margin);
+        Predicate<Integer> filter = index -> index % 4 != 0;
+
+        updateLeftMarginForTextViews(margin, filterByIndex(cardsBack, filter));
+        updateLeftMarginForTextViews(margin, filterByIndex(cardsFront, filter));
+    }
+
+    /**
+     * Показ игрового поля
+     */
+    private void showLayout() {
+        var layout = findViewById(R.id.cards_container);
+        layout.post(() -> {
+            layout.setVisibility(VISIBLE);
+            startActivity = false;
+        });
     }
 }

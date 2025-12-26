@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -16,7 +17,11 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.yandex.mobile.ads.banner.BannerAdView;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import javax.inject.Inject;
 
@@ -187,6 +192,20 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     /**
+     * Фильтрует список элементов по заданному предикату, применяемому к индексам
+     * @param views список элементов для фильтрации
+     * @param filter предикат, который возвращает true для индексов, которые должны быть включены
+     * @return новый список, содержащий элементы, чьи индексы удовлетворяют предикату
+     * @param <T> тип элементов в списке
+     */
+    protected <T> List<T> filterByIndex(List<T> views, Predicate<Integer> filter) {
+        return IntStream.range(0, views.size())
+                .filter(filter::test)
+                .mapToObj(views::get)
+                .collect(Collectors.toList());
+    }
+
+    /**
      * Обновление внешних отступов снизу у массива view
      * @param marginRatio процент от высоты экрана
      * @param views массив view
@@ -197,6 +216,20 @@ public abstract class BaseActivity extends AppCompatActivity {
             var margins = viewSpacingHelper.bottomMargin(marginRatio);
 
             layoutParam.bottomMargin = margins.bottom;
+            view.setLayoutParams(layoutParam);
+        }
+    }
+
+    /**
+     * Обновление внешних отступов слева у списка ImageView
+     * @param margin отступ
+     * @param views список ImageView
+     */
+    protected void updateLeftMarginForTextViews(int margin, List<ImageView> views) {
+        for (View view : views) {
+            var layoutParam = (ConstraintLayout.LayoutParams) view.getLayoutParams();
+
+            layoutParam.leftMargin = margin;
             view.setLayoutParams(layoutParam);
         }
     }
@@ -266,6 +299,28 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void updateTextSize(float textSizeRatio, TextView... textViews) {
         for (TextView view : textViews) {
             view.setTextSize(TypedValue.COMPLEX_UNIT_PX, view.getHeight() * textSizeRatio);
+        }
+    }
+
+    /**
+     * Обновление размера текста у массива textView
+     * @param textSize новый размер текста
+     * @param textViews массив textView
+     */
+    protected void updateTextSizeFixed(float textSize, TextView... textViews) {
+        for (TextView view : textViews) {
+            view.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize);
+        }
+    }
+
+    /**
+     * Обновление размера текста у списка textView
+     * @param textSize новый размер текста
+     * @param textViews массив textView
+     */
+    protected void updateTextSizeFixed(float textSize, Collection<TextView> textViews) {
+        for (TextView view : textViews) {
+            view.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize);
         }
     }
 }
