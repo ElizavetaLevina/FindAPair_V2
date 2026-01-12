@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        android:src="@drawable/background_main"
+        android:src="@drawable/main_menu_background"
         tools:ignore="ContentDescription" />
     
     <androidx.constraintlayout.widget.ConstraintLayout

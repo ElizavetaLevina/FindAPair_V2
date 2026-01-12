@@ -19,7 +19,9 @@ import gg.game.findacouple.domain.managers.DialogManager;
 public class MainActivity extends BaseActivity {
     private static final float MARGIN_RATIO = 0.02f;
     private static final float PADDING_RATIO = 0.02f;
-    private static final float TEXT_SIZE_RATIO = 0.5f;
+    private static final float DIALOG_TEXT_SIZE_RATIO = 0.5f;
+    private static final float BTN_TEXT_SIZE_RATIO = 0.32f;
+    private static final float SCORE_TEXT_SIZE_RATIO = 0.7f;
     @Inject
     GameProgressLogic gameProgress;
     @Inject
@@ -41,7 +43,8 @@ public class MainActivity extends BaseActivity {
 
         updateBottomMargin(MARGIN_RATIO, btn_start, btn_setting);
         updateHorizontalPadding(PADDING_RATIO, btn_start, btn_setting);
-        updateTextSize(TEXT_SIZE_RATIO, btn_start, btn_setting, findViewById(R.id.text_score), findViewById(R.id.total_score));
+        updateTextSize(BTN_TEXT_SIZE_RATIO, btn_start, btn_setting);
+        updateTextSizeFixed(btn_start.getTextSize() * SCORE_TEXT_SIZE_RATIO, findViewById(R.id.text_score), findViewById(R.id.total_score));
         updateRightMargin(MARGIN_RATIO, findViewById(R.id.text_score));
         startActivity = false;
     }
@@ -92,7 +95,7 @@ public class MainActivity extends BaseActivity {
 
         dialog.findViewById(R.id.container).post(() -> {
             updateTopRightMargin(MARGIN_RATIO, dialog.findViewById(R.id.btn_close));
-            updateTextSize(TEXT_SIZE_RATIO, dialog.findViewById(R.id.text_soundEffect), dialog.findViewById(R.id.text_music));
+            updateTextSize(DIALOG_TEXT_SIZE_RATIO, dialog.findViewById(R.id.text_soundEffect), dialog.findViewById(R.id.text_music));
             updateBottomMargin(MARGIN_RATIO, dialog.findViewById(R.id.text_soundEffect), dialog.findViewById(R.id.text_music));
         });
 
