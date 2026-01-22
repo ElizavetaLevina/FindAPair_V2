@@ -14,4 +14,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="white25">#25FFFFFF</color>
     <color name="white90">#90FFFFFF</color>
+    <color name="blue">#FF9dbdd1</color>
+    <color name="dark_blue">#FF152532</color>
+    <color name="yellow">#FFEECE78</color>
 </resources>

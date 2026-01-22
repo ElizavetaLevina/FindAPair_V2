@@ -1,9 +1,12 @@
 package gg.game.findacouple.presenter.activities;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import java.util.List;
 import java.util.Locale;
@@ -82,16 +85,18 @@ public class LevelChoiceActivity extends BaseActivity {
      * - Устанавливает номера и стили для доступных уровней
      * - Блокирует недоступные уровни
      */
+    @SuppressLint("ResourceAsColor")
     private void setupLevelButtons() {
         btnLevels = initializeTextViewList();
         final int lastAvailableLevel = gameProgressLogic.getMaxReachedLevel();
 
-        IntStream.range(0, btnLevels.size())
-                //.filter(item -> item < lastAvailableLevel)
+        IntStream.range(0, lastAvailableLevel)
                 .forEach(item -> {
-                    onClick(btnLevels.get(item), item + 1);
+                    int colorRes = (item == lastAvailableLevel - 1) ? R.color.yellow : R.color.blue;
+                    btnLevels.get(item).setTextColor(ContextCompat.getColor(this, colorRes));
                     btnLevels.get(item).setText(String.format(Locale.getDefault(), "%d", item + 1));
-                    btnLevels.get(item).setBackgroundResource(R.drawable.btn_level_style_normal);
+                    btnLevels.get(item).setBackgroundResource(R.drawable.level_choice_btn);
+                    onClick(btnLevels.get(item), item + 1);
                 });
     }
 
