@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "903645807518",
+    "project_id": "us5-2eadf",
+    "storage_bucket": "us5-2eadf.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:903645807518:android:73b27fb3049c7fd3300c8f",
+        "android_client_info": {
+          "package_name": "gg.game.findacouple"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFXnLoSilKnd01dZEkjauycJ4FQStcpKs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

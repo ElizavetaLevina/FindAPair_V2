@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@id/background_picture"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/settings_background"
+        app:layout_constraintDimensionRatio="19:8"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:ignore="ContentDescription" />
+    
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="19:8"
+        app:layout_constraintVertical_bias="0.5"
+        app:layout_constraintWidth_percent="0.9"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/background_picture"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <ImageView
+            android:id="@+id/btn_close"
+            style="@style/AutoSizeText"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/settings_btn_exit"
+            app:layout_constraintDimensionRatio="20:19"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.1"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/text_soundEffect"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            style="@style/TextInSettings"
+            android:text="@string/soundEffect"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintHeight_percent="0.25"
+            app:layout_constraintStart_toStartOf="@id/btn_soundEffect"
+            app:layout_constraintEnd_toEndOf="@id/btn_soundEffect"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/btn_soundEffect"/>
+
+        <ImageView
+            android:id="@+id/btn_soundEffect"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/sound_on"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintHeight_percent="0.4"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btn_music"
+            app:layout_constraintTop_toBottomOf="@id/text_soundEffect"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/text_music"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            style="@style/TextInSettings"
+            android:text="@string/music"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintHeight_percent="0.25"
+            app:layout_constraintStart_toStartOf="@id/btn_music"
+            app:layout_constraintEnd_toEndOf="@id/btn_music"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/btn_music"/>
+
+        <ImageView
+            android:id="@+id/btn_music"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/music_on"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintHeight_percent="0.4"
+            app:layout_constraintStart_toEndOf="@id/btn_soundEffect"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/text_music"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:ignore="ContentDescription" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Найди пару</string>
+    <string name="start">Начать</string>
+    <string name="settings">Настройки</string>
+    <string name="exit">Выход</string>
+    <string name="back">Назад</string>
+    <string name="exit_icon" translatable="false">X</string>
+    <string name="text_continue">Продолжить</string>
+    <string name="level_send">Поздравляем,\nуровень пройден!</string>
+    <string name="score">Счёт:</string>
+    <string name="totalScore">Общий счёт:</string>
+    <string name="soundEffect">Звуковые эффекты</string>
+    <string name="music">Музыка</string>
+    <string name="level">Уровень</string>
+    <string name="click_again">Нажмите ещё раз чтобы выйти</string>
+    <string name="card_front_description">Лицевая сторона карты</string>
+    <string name="card_back_description">Обратная сторона карты</string>
+</resources>

@@ -1,0 +1,9 @@
+package gg.game.findacouple.data.enums;
+
+public enum StatusGameEnum {
+    ONE_CARD_OPENED,
+    SAME_CARD_CLICKED,
+    CORRECT_TURN,
+    INCORRECT_TURN,
+    WIN
+}

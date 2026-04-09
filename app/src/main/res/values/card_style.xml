@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CardFrontStyle">
+        <item name="android:layout_width">58dp</item>
+        <item name="android:layout_height">88dp</item>
+        <item name="android:layout_marginEnd">20dp</item>
+        <item name="srcCompat">@drawable/card1_fon</item>
+    </style>
+
+    <style name="CardFrontStyle.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="CardFrontStyle.Back">
+        <item name="android:visibility">invisible</item>
+    </style>
+
+    <style name="CardFrontStyle.Back.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="CardFrontStyle.Large">
+        <item name="android:layout_width">80dp</item>
+        <item name="android:layout_height">123dp</item>
+        <item name="android:layout_marginEnd">25dp</item>
+    </style>
+
+    <style name="CardFrontStyle.Large.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="CardFrontStyle.Large.Back">
+        <item name="android:visibility">invisible</item>
+    </style>
+
+    <style name="CardFrontStyle.Large.Back.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="CardFrontStyle.Small">
+        <item name="android:layout_width">34dp</item>
+        <item name="android:layout_height">52dp</item>
+    </style>
+
+    <style name="CardFrontStyle.Small.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="CardFrontStyle.Small.Back">
+        <item name="android:visibility">invisible</item>
+    </style>
+
+    <style name="CardFrontStyle.Small.Back.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="CardFrontStyle.XLarge">
+        <item name="android:layout_width">107dp</item>
+        <item name="android:layout_height">163dp</item>
+        <item name="android:layout_marginEnd">30dp</item>
+    </style>
+
+    <style name="CardFrontStyle.XLarge.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+    <style name="CardFrontStyle.XLarge.Back">
+        <item name="android:visibility">invisible</item>
+    </style>
+
+    <style name="CardFrontStyle.XLarge.Back.Last">
+        <item name="android:layout_marginEnd">0dp</item>
+    </style>
+
+
+</resources>
