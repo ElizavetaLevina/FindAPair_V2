@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Find a couple</string>
+    <string name="app_name">Find a pair</string>
     <string name="start">Start</string>
     <string name="settings">Settings</string>
     <string name="exit">Exit</string>
