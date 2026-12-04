@@ -38,6 +38,7 @@ public class LevelChoiceActivity extends BaseActivity {
     private List<TextView> btnLevels;
     private boolean startActivity = true;
     private static final float PADDING_RATIO = 0.02f;
+    private static final float LEVEL_NUMBER_TOP_PADDING_RATIO = 0.10f;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -96,6 +97,12 @@ public class LevelChoiceActivity extends BaseActivity {
                     btnLevels.get(item).setTextColor(ContextCompat.getColor(this, colorRes));
                     btnLevels.get(item).setText(String.format(Locale.getDefault(), "%d", item + 1));
                     btnLevels.get(item).setBackgroundResource(R.drawable.level_choice_btn);
+                    btnLevels.get(item).addOnLayoutChangeListener((button, left, top, right, bottom,
+                            oldLeft, oldTop, oldRight, oldBottom) -> {
+                        int topPadding = Math.round((bottom - top) * LEVEL_NUMBER_TOP_PADDING_RATIO);
+                        button.setPaddingRelative(button.getPaddingStart(), topPadding,
+                                button.getPaddingEnd(), button.getPaddingBottom());
+                    });
                     onClick(btnLevels.get(item), item + 1);
                 });
     }
