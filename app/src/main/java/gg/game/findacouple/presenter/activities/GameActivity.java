@@ -6,8 +6,8 @@ import android.animation.AnimatorSet;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -28,7 +28,6 @@ import gg.game.findacouple.data.enums.StatusGameEnum;
 import gg.game.findacouple.domain.logic.GameProgressLogic;
 import gg.game.findacouple.domain.managers.AnimationManager;
 import gg.game.findacouple.domain.managers.DialogManager;
-import gg.game.findacouple.domain.utils.Constants;
 import gg.game.findacouple.presenter.controllers.GameController;
 
 /**
@@ -48,6 +47,9 @@ public class GameActivity extends BaseActivity {
     private static final float MARGIN_RATIO = 0.02f;
     private static final float PADDING_RATIO = 0.02f;
     private static final float TEXT_SIZE_RATIO = 0.5f;
+    private static final float LEVEL_TEXT_HEIGHT_RATIO = 0.22f;
+    private static final float SCORE_TEXT_HEIGHT_RATIO = 0.18f;
+    private static final float SCORE_GAP_WIDTH_RATIO = 0.015f;
 
     @Inject
     DialogManager dialogManager;
@@ -59,7 +61,7 @@ public class GameActivity extends BaseActivity {
     GameController controller;
 
     private Handler handler;
-    private boolean openCard = false, startActivity = true;
+    private boolean openCard = false;
     private int currentLevel;
 
     private List<ImageView> cardsFront = new ArrayList<>();
@@ -71,17 +73,6 @@ public class GameActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.game);
         initializeApplication();
-    }
-
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-
-        if(!hasFocus && !startActivity) return;
-
-        updateTextSizeForInterface();
-        updateLeftMarginsForCards();
-        showLayout();
     }
 
     @Override
@@ -110,7 +101,18 @@ public class GameActivity extends BaseActivity {
     protected void initializeApplication() {
         super.initializeApplication();
         initializeGameBoard();
-        startLevel();
+        View board = findViewById(R.id.cards_container);
+        board.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                board.getViewTreeObserver().removeOnPreDrawListener(this);
+                updateTextSizeForInterface();
+                updateLeftMarginsForCards();
+                board.setVisibility(VISIBLE);
+                startLevel();
+                return false;
+            }
+        });
     }
 
     /**
@@ -336,12 +338,14 @@ public class GameActivity extends BaseActivity {
     }
 
     /**
-     * Устанавливает размер текста для игрового интерфейса на основе размера текста кнопки "Назад"
+     * Размер текста зависит от высоты шапки, промежуток перед счётом — от её ширины.
      */
     private void updateTextSizeForInterface() {
-        var textSize = ((TextView)findViewById(R.id.btn_back)).getTextSize();
-        updateTextSizeFixed(textSize, (TextView)findViewById(R.id.number_level));
-        updateTextSizeFixed(textSize * 0.8f, findViewById(R.id.text_score), findViewById(R.id.score));
+        View header = findViewById(R.id.top_container);
+        TextView scoreLabel = findViewById(R.id.text_score);
+        updateTextSizeFixed(header.getHeight() * LEVEL_TEXT_HEIGHT_RATIO, (TextView) findViewById(R.id.number_level));
+        updateTextSizeFixed(header.getHeight() * SCORE_TEXT_HEIGHT_RATIO, scoreLabel, findViewById(R.id.score));
+        scoreLabel.setPaddingRelative(0, 0, Math.round(header.getWidth() * SCORE_GAP_WIDTH_RATIO), 0);
     }
 
     /**
@@ -349,21 +353,10 @@ public class GameActivity extends BaseActivity {
      */
     private void updateLeftMarginsForCards() {
         var margin = cardsFront.get(4).getTop() - cardsFront.get(0).getBottom();
-        Log.d(Constants.TAG, "Margin: " + margin);
         Predicate<Integer> filter = index -> index % 4 != 0;
 
         updateLeftMarginForTextViews(margin, filterByIndex(cardsBack, filter));
         updateLeftMarginForTextViews(margin, filterByIndex(cardsFront, filter));
     }
 
-    /**
-     * Показ игрового поля
-     */
-    private void showLayout() {
-        var layout = findViewById(R.id.cards_container);
-        layout.post(() -> {
-            layout.setVisibility(VISIBLE);
-            startActivity = false;
-        });
-    }
 }

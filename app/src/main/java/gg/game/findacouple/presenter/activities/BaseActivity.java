@@ -15,7 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-import com.yandex.mobile.ads.banner.BannerAdView;
+//import com.yandex.mobile.ads.banner.BannerAdView;
 
 import java.util.Collection;
 import java.util.List;
@@ -93,7 +93,7 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     protected void initializeApplication() {
         setupNavigateButtons();
-        initializeBanner();
+        //initializeBanner();
     }
 
     /**
@@ -110,10 +110,10 @@ public abstract class BaseActivity extends AppCompatActivity {
     /**
      * Инициализация рекламного баннера
      */
-    private void initializeBanner() {
+   /* private void initializeBanner() {
         BannerAdView banner = findViewById(R.id.banner);
         adManager.initializeBanner(banner);
-    }
+    }*/
 
     /**
      * Создаёт обработчик нажатия системной кнопки "Назад"

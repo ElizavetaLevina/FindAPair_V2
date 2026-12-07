@@ -7,48 +7,78 @@
 
     <ImageView
         android:id="@+id/background"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        style="@style/GameElement"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         android:scaleType="centerCrop"
         android:src="@drawable/background_level"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         tools:ignore="ContentDescription" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/top_container"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/bottom_container"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.14"
+        style="@style/GameElement"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_container"
+        app:layout_constraintHeight_percent="0.14"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintWidth_percent="0.9">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/left_line"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.05" />
 
         <TextView
             android:id="@+id/btn_back"
             style="@style/ButtonNavigation"
-            android:text="@string/back"
+            android:background="@drawable/btn_back_to_levels"
             app:layout_constraintBottom_toTopOf="@id/text_score"
-            app:layout_constraintDimensionRatio="30:10"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintStart_toStartOf="@id/left_line"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="0.38" />
+            app:layout_constraintWidth_percent="0.09" />
 
         <TextView
             android:id="@+id/number_level"
-            style="@style/ShadowTextStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
+            style="@style/GameHeaderText"
+            android:gravity="end|center_vertical"
             android:text="@string/level"
+            app:layout_constraintStart_toEndOf="@id/btn_back"
+            app:layout_constraintHeight_percent="0.42"
             app:layout_constraintBottom_toBottomOf="@id/btn_back"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/right_line"
             app:layout_constraintTop_toTopOf="@id/btn_back" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/right_line"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.95" />
+
+        <ImageView
+            android:id="@+id/divider_left"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/divider_short"
+            app:layout_constraintDimensionRatio="H,15:1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/text_score"
+            app:layout_constraintTop_toTopOf="@id/text_score"
+            app:layout_constraintBottom_toBottomOf="@id/text_score" />
 
         <TextView
             android:id="@+id/text_score"
-            style="@style/ShadowTextStyle.ScoreInLevel"
-            android:layout_marginEnd="5dp"
+            style="@style/ScoreMainMenuStyle"
             android:text="@string/score"
+            app:layout_constraintHeight_percent="0.38"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/score"
             app:layout_constraintHorizontal_chainStyle="packed"
@@ -57,530 +87,460 @@
 
         <TextView
             android:id="@+id/score"
-            style="@style/ShadowTextStyle.ScoreInLevel"
+            style="@style/ScoreMainMenuStyle"
             android:text="0"
             app:layout_constraintBottom_toBottomOf="@id/text_score"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/text_score"
             app:layout_constraintTop_toTopOf="@id/text_score" />
 
+        <ImageView
+            android:id="@+id/divider_right"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:importantForAccessibility="no"
+            android:scaleX="-1"
+            android:src="@drawable/divider_short"
+            app:layout_constraintDimensionRatio="H,15:1"
+            app:layout_constraintStart_toEndOf="@id/score"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/score"
+            app:layout_constraintBottom_toBottomOf="@id/score" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/bottom_container"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
+        style="@style/GameElement"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_percent="0.86"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/top_container">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/board_bottom_edge"
+            style="@style/GameElement"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.96" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/cards_container"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:visibility="invisible"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_percent="0.84"
+            style="@style/GameElement"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toTopOf="@id/board_bottom_edge"
+            app:layout_constraintDimensionRatio="14:25"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/card1"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toTopOf="@id/card5"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card2"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card5"
+                app:layout_constraintEnd_toStartOf="@id/card2"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <ImageView
                 android:id="@+id/card2"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card1"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card3"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card1"
+                app:layout_constraintEnd_toStartOf="@id/card3"
                 app:layout_constraintStart_toEndOf="@id/card1"
                 app:layout_constraintTop_toTopOf="@id/card1" />
 
             <ImageView
                 android:id="@+id/card3"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card2"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card4"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card2"
+                app:layout_constraintEnd_toStartOf="@id/card4"
                 app:layout_constraintStart_toEndOf="@id/card2" />
 
             <ImageView
                 android:id="@+id/card4"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card2"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card2"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card3" />
 
             <ImageView
                 android:id="@+id/card5"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toTopOf="@id/card9"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card6"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card9"
+                app:layout_constraintEnd_toStartOf="@id/card6"
                 app:layout_constraintTop_toBottomOf="@id/card1" />
 
             <ImageView
                 android:id="@+id/card6"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card5"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card7"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card5"
+                app:layout_constraintEnd_toStartOf="@id/card7"
                 app:layout_constraintStart_toEndOf="@id/card5"
                 app:layout_constraintTop_toTopOf="@id/card5" />
 
             <ImageView
                 android:id="@+id/card7"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card5"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card8"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card5"
+                app:layout_constraintEnd_toStartOf="@id/card8"
                 app:layout_constraintStart_toEndOf="@id/card6"
                 app:layout_constraintTop_toTopOf="@id/card5" />
 
             <ImageView
                 android:id="@+id/card8"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card6"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card6"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card7"
                 app:layout_constraintTop_toTopOf="@id/card5" />
 
             <ImageView
                 android:id="@+id/card9"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toTopOf="@id/card13"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card10"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card13"
+                app:layout_constraintEnd_toStartOf="@id/card10"
                 app:layout_constraintTop_toBottomOf="@id/card5" />
 
             <ImageView
                 android:id="@+id/card10"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card9"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card11"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card9"
+                app:layout_constraintEnd_toStartOf="@id/card11"
                 app:layout_constraintStart_toEndOf="@id/card9"
                 app:layout_constraintTop_toTopOf="@id/card9" />
 
             <ImageView
                 android:id="@+id/card11"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card9"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card12"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card9"
+                app:layout_constraintEnd_toStartOf="@id/card12"
                 app:layout_constraintStart_toEndOf="@id/card10"
                 app:layout_constraintTop_toTopOf="@id/card9" />
 
             <ImageView
                 android:id="@+id/card12"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card9"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card9"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card11"
                 app:layout_constraintTop_toTopOf="@id/card9" />
 
             <ImageView
                 android:id="@+id/card13"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toTopOf="@id/card17"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card14"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card17"
+                app:layout_constraintEnd_toStartOf="@id/card14"
                 app:layout_constraintTop_toBottomOf="@id/card9" />
 
             <ImageView
                 android:id="@+id/card14"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card13"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card15"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card13"
+                app:layout_constraintEnd_toStartOf="@id/card15"
                 app:layout_constraintStart_toEndOf="@id/card13"
                 app:layout_constraintTop_toTopOf="@id/card13" />
 
             <ImageView
                 android:id="@+id/card15"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card13"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card16"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card13"
+                app:layout_constraintEnd_toStartOf="@id/card16"
                 app:layout_constraintStart_toEndOf="@id/card14"
                 app:layout_constraintTop_toTopOf="@id/card13" />
 
             <ImageView
                 android:id="@+id/card16"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card13"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card13"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card15"
                 app:layout_constraintTop_toTopOf="@id/card13" />
 
             <ImageView
                 android:id="@+id/card17"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="parent"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card18"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/card18"
                 app:layout_constraintTop_toBottomOf="@id/card13" />
 
             <ImageView
                 android:id="@+id/card18"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card17"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card19"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card17"
+                app:layout_constraintEnd_toStartOf="@id/card19"
                 app:layout_constraintStart_toEndOf="@id/card17"
                 app:layout_constraintTop_toTopOf="@id/card17" />
 
             <ImageView
                 android:id="@+id/card19"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card17"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card20"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card17"
+                app:layout_constraintEnd_toStartOf="@id/card20"
                 app:layout_constraintStart_toEndOf="@id/card18"
                 app:layout_constraintTop_toTopOf="@id/card17" />
 
             <ImageView
                 android:id="@+id/card20"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_front_description"
-                app:layout_constraintBottom_toBottomOf="@id/card17"
+                style="@style/GameCard.Front"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card17"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card19"
                 app:layout_constraintTop_toTopOf="@id/card17" />
 
             <ImageView
                 android:id="@+id/card1_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toTopOf="@id/card5_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card2_background"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card5_background"
+                app:layout_constraintEnd_toStartOf="@id/card2_background"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <ImageView
                 android:id="@+id/card2_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card1_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card3_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card1_background"
+                app:layout_constraintEnd_toStartOf="@id/card3_background"
                 app:layout_constraintStart_toEndOf="@id/card1_background"
                 app:layout_constraintTop_toTopOf="@id/card1_background" />
 
             <ImageView
                 android:id="@+id/card3_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card2_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card4_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card2_background"
+                app:layout_constraintEnd_toStartOf="@id/card4_background"
                 app:layout_constraintStart_toEndOf="@id/card2_background" />
 
             <ImageView
                 android:id="@+id/card4_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card2_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card2_background"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card3_background" />
 
             <ImageView
                 android:id="@+id/card5_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toTopOf="@id/card9_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card6_background"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card9_background"
+                app:layout_constraintEnd_toStartOf="@id/card6_background"
                 app:layout_constraintTop_toBottomOf="@id/card1_background" />
 
             <ImageView
                 android:id="@+id/card6_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card5_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card7_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card5_background"
+                app:layout_constraintEnd_toStartOf="@id/card7_background"
                 app:layout_constraintStart_toEndOf="@id/card5_background"
                 app:layout_constraintTop_toTopOf="@id/card5_background" />
 
             <ImageView
                 android:id="@+id/card7_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card5_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card8_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card5_background"
+                app:layout_constraintEnd_toStartOf="@id/card8_background"
                 app:layout_constraintStart_toEndOf="@id/card6_background"
                 app:layout_constraintTop_toTopOf="@id/card5_background" />
 
             <ImageView
                 android:id="@+id/card8_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card6_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card6_background"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card7_background"
                 app:layout_constraintTop_toTopOf="@id/card5_background" />
 
             <ImageView
                 android:id="@+id/card9_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toTopOf="@id/card13_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card10_background"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card13_background"
+                app:layout_constraintEnd_toStartOf="@id/card10_background"
                 app:layout_constraintTop_toBottomOf="@id/card5_background" />
 
             <ImageView
                 android:id="@+id/card10_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card11_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                app:layout_constraintEnd_toStartOf="@id/card11_background"
                 app:layout_constraintStart_toEndOf="@id/card9_background"
                 app:layout_constraintTop_toTopOf="@id/card9_background" />
 
             <ImageView
                 android:id="@+id/card11_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card12_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                app:layout_constraintEnd_toStartOf="@id/card12_background"
                 app:layout_constraintStart_toEndOf="@id/card10_background"
                 app:layout_constraintTop_toTopOf="@id/card9_background" />
 
             <ImageView
                 android:id="@+id/card12_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card9_background"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card11_background"
                 app:layout_constraintTop_toTopOf="@id/card9_background" />
 
             <ImageView
                 android:id="@+id/card13_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toTopOf="@id/card17_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card14_background"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/card17_background"
+                app:layout_constraintEnd_toStartOf="@id/card14_background"
                 app:layout_constraintTop_toBottomOf="@id/card9_background" />
 
             <ImageView
                 android:id="@+id/card14_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card15_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                app:layout_constraintEnd_toStartOf="@id/card15_background"
                 app:layout_constraintStart_toEndOf="@id/card13_background"
                 app:layout_constraintTop_toTopOf="@id/card13_background" />
 
             <ImageView
                 android:id="@+id/card15_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card16_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                app:layout_constraintEnd_toStartOf="@id/card16_background"
                 app:layout_constraintStart_toEndOf="@id/card14_background"
                 app:layout_constraintTop_toTopOf="@id/card13_background" />
 
             <ImageView
                 android:id="@+id/card16_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card13_background"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card15_background"
                 app:layout_constraintTop_toTopOf="@id/card13_background" />
 
             <ImageView
                 android:id="@+id/card17_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="parent"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card18_background"
                 app:layout_constraintHeight_percent="0.19"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/card18_background"
                 app:layout_constraintTop_toBottomOf="@id/card13_background" />
 
             <ImageView
                 android:id="@+id/card18_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card19_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                app:layout_constraintEnd_toStartOf="@id/card19_background"
                 app:layout_constraintStart_toEndOf="@id/card17_background"
                 app:layout_constraintTop_toTopOf="@id/card17_background" />
 
             <ImageView
                 android:id="@+id/card19_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toStartOf="@id/card20_background"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                app:layout_constraintEnd_toStartOf="@id/card20_background"
                 app:layout_constraintStart_toEndOf="@id/card18_background"
                 app:layout_constraintTop_toTopOf="@id/card17_background" />
 
             <ImageView
                 android:id="@+id/card20_background"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:contentDescription="@string/card_back_description"
-                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                style="@style/GameCard.Back"
                 app:layout_constraintDimensionRatio="145:224"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_percent="0.19"
+                app:layout_constraintBottom_toBottomOf="@id/card17_background"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/card19_background"
                 app:layout_constraintTop_toTopOf="@id/card17_background" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <com.yandex.mobile.ads.banner.BannerAdView
-            android:id="@+id/banner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:ignore="MissingConstraints" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

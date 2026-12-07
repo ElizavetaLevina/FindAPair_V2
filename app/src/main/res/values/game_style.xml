@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="GameElement">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+    </style>
+
+    <style name="GameCard.Front" parent="GameElement">
+        <item name="android:contentDescription">@string/card_front_description</item>
+    </style>
+
+    <style name="GameCard.Back" parent="GameElement">
+        <item name="android:contentDescription">@string/card_back_description</item>
+    </style>
+
+    <style name="GameHeaderText" parent="BtnTextStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="fontFamily">@font/norse_regular</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+</resources>
