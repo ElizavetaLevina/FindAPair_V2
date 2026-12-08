@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/main_menu_btn_press"
-        android:state_pressed="true" />
-    <item android:drawable="@drawable/main_menu_btn" />
+    <item android:state_pressed="true">
+        <bitmap
+            android:src="@drawable/main_menu_btn_press"
+            android:filter="true"
+            android:gravity="fill" />
+    </item>
+    <item>
+        <bitmap
+            android:src="@drawable/main_menu_btn"
+            android:filter="true"
+            android:gravity="fill" />
+    </item>
 </selector>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     style="@style/SettingsAction">
 
     <ImageView
@@ -10,16 +9,28 @@
         app:layout_constraintWidth_percent="0.14"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/audio_label"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        tools:ignore="ContentDescription" />
+        app:layout_constraintHorizontal_chainStyle="packed" />
 
     <TextView
         android:id="@+id/audio_label"
         style="@style/SettingsText"
         app:layout_constraintWidth_percent="0.58"
-        app:layout_constraintHeight_percent="0.49"
+        app:layout_constraintDimensionRatio="27:5"
         app:layout_constraintStart_toEndOf="@id/audio_icon"
+        app:layout_constraintEnd_toStartOf="@id/audio_label_space"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <Space
+        android:id="@+id/audio_label_space"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.045"
+        app:layout_constraintStart_toEndOf="@id/audio_label"
+        app:layout_constraintEnd_toStartOf="@id/audio_gem"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />
 
@@ -29,16 +40,17 @@
         android:src="@drawable/settings_gem"
         app:layout_constraintWidth_percent="0.055"
         app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintStart_toEndOf="@id/audio_label_space"
         app:layout_constraintEnd_toStartOf="@id/audio_state"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        tools:ignore="ContentDescription" />
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
         android:id="@+id/audio_state"
         style="@style/SettingsText.State"
         app:layout_constraintWidth_percent="0.18"
-        app:layout_constraintHeight_percent="0.41"
+        app:layout_constraintDimensionRatio="2:1"
+        app:layout_constraintStart_toEndOf="@id/audio_gem"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

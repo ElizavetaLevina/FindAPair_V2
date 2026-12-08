@@ -45,6 +45,7 @@
             app:layout_constraintGuide_percent="0.645" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/end_header"
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:layout_constraintStart_toStartOf="parent"
@@ -85,6 +86,67 @@
                 app:layout_constraintTop_toBottomOf="@id/title"
                 app:layout_constraintBottom_toBottomOf="parent"
                 tools:ignore="ContentDescription" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/end_header"
+            app:layout_constraintBottom_toTopOf="@id/end_results_top">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/end_left_card_center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.412" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/end_right_card_center"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.588" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/end_right_card_top"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.03" />
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:rotation="-9"
+                android:scaleType="fitCenter"
+                android:src="@drawable/level_complete_card"
+                app:layout_constraintDimensionRatio="W,405:646"
+                app:layout_constraintHeight_percent="0.77"
+                app:layout_constraintStart_toStartOf="@id/end_left_card_center"
+                app:layout_constraintEnd_toEndOf="@id/end_left_card_center"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:ignore="ContentDescription" />
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:rotation="9"
+                android:scaleType="fitCenter"
+                android:src="@drawable/level_complete_card"
+                app:layout_constraintDimensionRatio="W,405:646"
+                app:layout_constraintHeight_percent="0.77"
+                app:layout_constraintStart_toStartOf="@id/end_right_card_center"
+                app:layout_constraintEnd_toEndOf="@id/end_right_card_center"
+                app:layout_constraintTop_toTopOf="@id/end_right_card_top"
+                app:layout_constraintBottom_toBottomOf="parent"
+                tools:ignore="ContentDescription" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.Guideline
