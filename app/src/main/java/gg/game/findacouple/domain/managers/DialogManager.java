@@ -1,6 +1,7 @@
 package gg.game.findacouple.domain.managers;
 
 import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -114,17 +115,21 @@ public class DialogManager {
 
     /**
      * Создаёт диалоговое окно завершения уровня
+     * @param levelName название пройденного уровня
      * @param score количество очков игрока
      * @param onContinueClick колбэк для кнопки продолжить
      * @param onCloseClick колбэк для кнопки выхода
      * @return диалоговое окно завершения уровня
      */
     public Dialog createEndLevelDialog(
+            String levelName,
             int score,
             Runnable onContinueClick,
             Runnable onCloseClick
     ) {
-        Dialog dialog = createBaseDialog(R.layout.dialog_end, Gravity.CENTER, R.style.NotFullScreenDialog);
+        Dialog dialog = createBaseDialog(R.layout.dialog_end, Gravity.CENTER, R.style.FullScreenDialog);
+        TextView level = dialog.findViewById(R.id.end_level_name);
+        level.setText(levelName);
         setupScore(dialog, score);
         setupContinueButton(dialog, onContinueClick);
         setupCloseButton(dialog, onCloseClick);
@@ -137,7 +142,26 @@ public class DialogManager {
      * @param onClick колбэк для кнопки
      */
     private void setupContinueButton(Dialog dialog, Runnable onClick) {
-        dialog.findViewById(R.id.btn_continue).setOnClickListener(view -> {
+        TextView button = dialog.findViewById(R.id.btn_continue);
+        button.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                          oldLeft, oldTop, oldRight, oldBottom) -> {
+            int width = right - left;
+            int height = bottom - top;
+            if (width != oldRight - oldLeft || height != oldBottom - oldTop) {
+                int horizontalPadding = Math.round(width * 0.04f);
+                int verticalPadding = Math.round(height * 0.12f);
+                view.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding);
+            }
+        });
+        float restingRadius = button.getShadowRadius();
+        int glowColor = button.getShadowColor();
+        ValueAnimator glow = ValueAnimator.ofFloat(restingRadius, restingRadius * 2.5f, restingRadius);
+        glow.setDuration(1000);
+        glow.addUpdateListener(animation ->
+                button.setShadowLayer((float) animation.getAnimatedValue(), 0, 0, glowColor));
+        dialog.setOnShowListener(ignored -> glow.start());
+        dialog.setOnDismissListener(ignored -> glow.cancel());
+        button.setOnClickListener(view -> {
             onClick.run();
             dialog.dismiss();
         });

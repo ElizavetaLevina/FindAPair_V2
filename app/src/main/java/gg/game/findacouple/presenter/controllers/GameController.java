@@ -52,7 +52,7 @@ public class GameController {
      * @return строка в формате "Уровень X"
      */
     public String getNameLevel() {
-        return context.getString(R.string.level) + " " + level;
+        return context.getString(R.string.level_name, level);
     }
 
     /**

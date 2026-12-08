@@ -44,9 +44,6 @@ public class GameActivity extends BaseActivity {
     private static final int FLIP_DELAY = 800;
     private static final int START_DELAY = 2000;
     private static final int CARD_CAMERA_DISTANCE = 8000;
-    private static final float MARGIN_RATIO = 0.02f;
-    private static final float PADDING_RATIO = 0.02f;
-    private static final float TEXT_SIZE_RATIO = 0.5f;
     private static final float LEVEL_TEXT_HEIGHT_RATIO = 0.22f;
     private static final float SCORE_TEXT_HEIGHT_RATIO = 0.18f;
     private static final float SCORE_GAP_WIDTH_RATIO = 0.015f;
@@ -312,10 +309,11 @@ public class GameActivity extends BaseActivity {
     }
 
     /**
-     * Создаёт диалоговое окно конца уровня, настраивает размеры текста, отступов и отображает его
+     * Показывает результат пройденного уровня.
      */
     private void createAndShowEndDialog() {
         var dialog = dialogManager.createEndLevelDialog(
+                controller.getNameLevel(),
                 controller.getScore(),
                 () -> {
                     playButtonSound();
@@ -326,13 +324,6 @@ public class GameActivity extends BaseActivity {
                     navigateToBackActivity();
                 }
         );
-
-        dialog.findViewById(R.id.container).post(() -> {
-            updateTopRightMargin(MARGIN_RATIO, dialog.findViewById(R.id.btn_close));
-            updateTextSize(TEXT_SIZE_RATIO, dialog.findViewById(R.id.text_score), dialog.findViewById(R.id.score), dialog.findViewById(R.id.btn_continue));
-            updateRightMargin(MARGIN_RATIO, dialog.findViewById(R.id.text_score));
-            updateHorizontalPadding(PADDING_RATIO, dialog.findViewById(R.id.btn_continue));
-        });
 
         dialog.show();
     }
