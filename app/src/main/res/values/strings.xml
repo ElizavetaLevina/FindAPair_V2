@@ -15,4 +15,7 @@
     <string name="click_again">Нажмите ещё раз чтобы выйти</string>
     <string name="card_front_description">Лицевая сторона карты</string>
     <string name="card_back_description">Обратная сторона карты</string>
+    <string name="audio_on">Вкл</string>
+    <string name="audio_off">Выкл</string>
+    <string name="settings_close">Закрыть настройки</string>
 </resources>

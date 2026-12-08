@@ -14,4 +14,7 @@
     <string name="click_again">Click again to exit</string>
     <string name="card_front_description">Card front</string>
     <string name="card_back_description">Card back</string>
+    <string name="audio_on">On</string>
+    <string name="audio_off">Off</string>
+    <string name="settings_close">Close settings</string>
 </resources>

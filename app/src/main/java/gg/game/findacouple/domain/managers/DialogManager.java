@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.function.Supplier;
+import java.util.function.BooleanSupplier;
 
 import gg.game.findacouple.R;
 
@@ -55,40 +55,48 @@ public class DialogManager {
 
     /**
      * Создаёт диалоговое окно настроек приложения
-     * @param idResMusic поставщик id ресурса фона для кнопки музыки
-     * @param idResSound поставщик id ресурса фона для кнопки звуковых эффектов
+     * @param musicEnabled текущее состояние музыки
+     * @param soundEnabled текущее состояние звуковых эффектов
      * @param onMusicClick колбэк для кнопки музыки
      * @param onSoundClick колбэк для кнопки звуковых эффектов
      * @param onCloseClick колбэк для закрытия диалога
      * @return диалоговое окно настроек приложения
      */
     public Dialog createSettingsDialog(
-            Supplier<Integer> idResMusic,
-            Supplier<Integer> idResSound,
+            BooleanSupplier musicEnabled,
+            BooleanSupplier soundEnabled,
             Runnable onMusicClick,
             Runnable onSoundClick,
             Runnable onCloseClick
     ) {
-        Dialog dialog = createBaseDialog(R.layout.dialog_settings, Gravity.BOTTOM, R.style.FullScreenDialog);
-        setupSettingButton(dialog, R.id.btn_music, idResMusic, onMusicClick);
-        setupSettingButton(dialog, R.id.btn_soundEffect, idResSound, onSoundClick);
+        Dialog dialog = createBaseDialog(R.layout.dialog_settings, Gravity.CENTER, R.style.FullScreenDialog);
+        setupSettingButton(dialog.findViewById(R.id.btn_music), R.string.music, musicEnabled,
+                R.drawable.settings_music_on, R.drawable.settings_music_off, onMusicClick);
+        setupSettingButton(dialog.findViewById(R.id.btn_soundEffect), R.string.soundEffect, soundEnabled,
+                R.drawable.settings_sound_on, R.drawable.settings_sound_off, onSoundClick);
         setupCloseButton(dialog, onCloseClick);
         return dialog;
     }
 
-    /**
-     * Настраивает кнопку в диалоге настроек
-     * @param dialog диалоговое окно
-     * @param idButton id кнопки
-     * @param idRes поставщик id ресурса фона
-     * @param onClick колбэк для кнопки
-     */
-    private void setupSettingButton(Dialog dialog, int idButton, Supplier<Integer> idRes, Runnable onClick) {
-        ImageView button = dialog.findViewById(idButton);
-        button.setImageResource(idRes.get());
-        button.setOnClickListener(view -> {
+    private void setupSettingButton(View row, int labelId, BooleanSupplier isEnabled,
+                                    int iconOn, int iconOff, Runnable onClick) {
+        TextView label = row.findViewById(R.id.audio_label);
+        TextView state = row.findViewById(R.id.audio_state);
+        ImageView icon = row.findViewById(R.id.audio_icon);
+        ImageView gem = row.findViewById(R.id.audio_gem);
+        label.setText(labelId);
+        Runnable refresh = () -> {
+            boolean enabled = isEnabled.getAsBoolean();
+            icon.setImageResource(enabled ? iconOn : iconOff);
+            state.setText(enabled ? R.string.audio_on : R.string.audio_off);
+            row.setActivated(enabled);
+            gem.setImageAlpha(enabled ? 255 : 110);
+            row.setContentDescription(label.getText() + ", " + state.getText());
+        };
+        refresh.run();
+        row.setOnClickListener(view -> {
             onClick.run();
-            button.setImageResource(idRes.get());
+            refresh.run();
         });
     }
 
