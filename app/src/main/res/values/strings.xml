@@ -9,8 +9,8 @@
     <string name="level_send">Уровень пройден</string>
     <string name="end_score_label">Счёт</string>
     <string name="close_result">Закрыть результат уровня</string>
-    <string name="score">Счёт:</string>
-    <string name="totalScore">Общий счёт:</string>
+    <string name="score">Счёт: %1$d</string>
+    <string name="totalScore">Общий счёт: %1$d</string>
     <string name="soundEffect">Звуковые эффекты</string>
     <string name="music">Музыка</string>
     <string name="level">Уровень</string>

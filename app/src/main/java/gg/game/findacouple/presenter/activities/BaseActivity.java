@@ -323,4 +323,10 @@ public abstract class BaseActivity extends AppCompatActivity {
             view.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize);
         }
     }
+
+    protected void fitScoreText(float maxTextSizePx) {
+        TextView score = findViewById(R.id.score);
+        score.setAutoSizeTextTypeUniformWithConfiguration(
+                1, Math.max(2, Math.round(maxTextSizePx)), 1, TypedValue.COMPLEX_UNIT_PX);
+    }
 }

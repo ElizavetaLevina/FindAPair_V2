@@ -46,7 +46,6 @@ public class GameActivity extends BaseActivity {
     private static final int CARD_CAMERA_DISTANCE = 8000;
     private static final float LEVEL_TEXT_HEIGHT_RATIO = 0.25f;
     private static final float SCORE_TEXT_HEIGHT_RATIO = 0.21f;
-    private static final float SCORE_GAP_WIDTH_RATIO = 0.015f;
 
     @Inject
     DialogManager dialogManager;
@@ -120,6 +119,7 @@ public class GameActivity extends BaseActivity {
         currentLevel = gameProgressLogic.getLaunchLevel();
 
         controller.initialize(currentLevel);
+        setScore();
 
         ((TextView) findViewById(R.id.number_level)).setText(controller.getNameLevel());
 
@@ -296,7 +296,7 @@ public class GameActivity extends BaseActivity {
      * Обновление счёта, полученного из контроллера
      */
     private void setScore() {
-        ((TextView) findViewById(R.id.score)).setText(String.valueOf(controller.getScore()));
+        ((TextView) findViewById(R.id.score)).setText(getString(R.string.score, controller.getScore()));
     }
 
     /**
@@ -329,14 +329,12 @@ public class GameActivity extends BaseActivity {
     }
 
     /**
-     * Размер текста зависит от высоты шапки, промежуток перед счётом — от её ширины.
+     * Размер текста зависит от высоты шапки.
      */
     private void updateTextSizeForInterface() {
         View header = findViewById(R.id.top_container);
-        TextView scoreLabel = findViewById(R.id.text_score);
         updateTextSizeFixed(header.getHeight() * LEVEL_TEXT_HEIGHT_RATIO, (TextView) findViewById(R.id.number_level));
-        updateTextSizeFixed(header.getHeight() * SCORE_TEXT_HEIGHT_RATIO, scoreLabel, findViewById(R.id.score));
-        scoreLabel.setPaddingRelative(0, 0, Math.round(header.getWidth() * SCORE_GAP_WIDTH_RATIO), 0);
+        fitScoreText(header.getHeight() * SCORE_TEXT_HEIGHT_RATIO);
     }
 
     /**

@@ -1,7 +1,10 @@
 package gg.game.findacouple.presenter.activities;
 
 import android.os.Bundle;
+import android.text.Layout;
+import android.text.TextPaint;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.TextView;
 
@@ -23,6 +26,9 @@ public class MainActivity extends BaseActivity {
     private static final float PADDING_RATIO = 0.02f;
     private static final float BTN_TEXT_SIZE_RATIO = 0.45f;
     private static final float SCORE_TEXT_SIZE_RATIO = 0.9f;
+    private static final float SCORE_ROW_WIDTH_RATIO = 0.92f;
+    private static final float MIN_DIVIDER_WIDTH_RATIO = 0.14f;
+    private static final float MAX_DIVIDER_WIDTH_RATIO = 0.20f;
     @Inject
     GameProgressLogic gameProgress;
     @Inject
@@ -53,7 +59,7 @@ public class MainActivity extends BaseActivity {
             public boolean onPreDraw() {
                 root.getViewTreeObserver().removeOnPreDrawListener(this);
                 applyLayoutCalculations();
-                return true;
+                return false;
             }
         });
     }
@@ -62,10 +68,37 @@ public class MainActivity extends BaseActivity {
         updateBottomMargin(MARGIN_RATIO, btn_start, btn_setting);
         updateHorizontalPadding(PADDING_RATIO, btn_start, btn_setting);
         updateTextSize(BTN_TEXT_SIZE_RATIO, btn_start, btn_setting);
-        updateTextSizeFixed(btn_start.getTextSize() * SCORE_TEXT_SIZE_RATIO,
-                findViewById(R.id.text_score), findViewById(R.id.total_score));
-        updateRightMargin(MARGIN_RATIO, findViewById(R.id.text_score));
+        updateScoreLayout();
         findViewById(R.id.bottom_container).setVisibility(View.VISIBLE);
+    }
+
+    private void updateScoreLayout() {
+        View row = findViewById(R.id.score_row);
+        TextView score = row.findViewById(R.id.score);
+        int rowWidth = row.getWidth();
+        int gapsWidth = row.findViewById(R.id.score_gap_start).getWidth()
+                + row.findViewById(R.id.score_gap_end).getWidth();
+        int availableWidth = Math.round(rowWidth * SCORE_ROW_WIDTH_RATIO) - gapsWidth;
+
+        int maxTextSize = Math.max(2, Math.round(btn_start.getTextSize() * SCORE_TEXT_SIZE_RATIO));
+        TextPaint paint = new TextPaint(score.getPaint());
+        paint.setTextSize(maxTextSize);
+        int textWidth = (int) Math.ceil(Layout.getDesiredWidth(score.getText(), paint))
+                + score.getTotalPaddingLeft() + score.getTotalPaddingRight();
+
+        int minDividerWidth = Math.round(rowWidth * MIN_DIVIDER_WIDTH_RATIO);
+        int maxDividerWidth = Math.round(rowWidth * MAX_DIVIDER_WIDTH_RATIO);
+        int dividerWidth = Math.max(minDividerWidth, Math.min(maxDividerWidth, (availableWidth - textWidth) / 2));
+        setWidth(row.findViewById(R.id.divider_left), dividerWidth);
+        setWidth(row.findViewById(R.id.divider_right), dividerWidth);
+        setWidth(score, Math.min(textWidth, availableWidth - 2 * dividerWidth));
+        fitScoreText(maxTextSize);
+    }
+
+    private void setWidth(View view, int width) {
+        ViewGroup.LayoutParams params = view.getLayoutParams();
+        params.width = width;
+        view.setLayoutParams(params);
     }
 
     /**
@@ -75,7 +108,7 @@ public class MainActivity extends BaseActivity {
      * - Кнопка "Настройки"
      */
     private void setupNavigationButtons() {
-        ((TextView) findViewById(R.id.total_score)).setText(String.valueOf(gameProgress.getScore()));
+        ((TextView) findViewById(R.id.score)).setText(getString(R.string.totalScore, gameProgress.getScore()));
 
         btn_start = findViewById(R.id.btn_start);
         btn_start.setOnClickListener(view -> {
