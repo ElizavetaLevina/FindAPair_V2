@@ -41,16 +41,11 @@ public class GameLogic {
     }
 
     /**
-     * Рассчитывает и возвращает текущий счёт
+     * Возвращает текущий счёт
      * @return текущий счёт
      */
     public int getScore() {
-        if (betweenTurnsState.isWasLastPairCorrect())
-            return score += 20;
-        else {
-            betweenTurnsState.setWasLastPairCorrect(true);
-            return score += 10;
-        }
+        return score;
     }
 
     /**
@@ -132,8 +127,13 @@ public class GameLogic {
         else {
             betweenTurnsState.setFirstCardId(null);
 
-            if(currentTurn.getStatusGame() == StatusGameEnum.INCORRECT_TURN)
-                betweenTurnsState.setWasLastPairCorrect(false);
+            switch (currentTurn.getStatusGame()) {
+                case CORRECT_TURN, WIN -> {
+                    score += betweenTurnsState.isWasLastPairCorrect() ? 20 : 10;
+                    betweenTurnsState.setWasLastPairCorrect(true);
+                }
+                case INCORRECT_TURN -> betweenTurnsState.setWasLastPairCorrect(false);
+            }
         }
     }
 
