@@ -44,8 +44,8 @@ public class GameActivity extends BaseActivity {
     private static final int FLIP_DELAY = 800;
     private static final int START_DELAY = 2000;
     private static final int CARD_CAMERA_DISTANCE = 8000;
-    private static final float LEVEL_TEXT_HEIGHT_RATIO = 0.22f;
-    private static final float SCORE_TEXT_HEIGHT_RATIO = 0.18f;
+    private static final float LEVEL_TEXT_HEIGHT_RATIO = 0.25f;
+    private static final float SCORE_TEXT_HEIGHT_RATIO = 0.21f;
     private static final float SCORE_GAP_WIDTH_RATIO = 0.015f;
 
     @Inject

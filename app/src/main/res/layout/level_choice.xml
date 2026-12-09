@@ -35,7 +35,7 @@
             android:id="@+id/btn_back"
             style="@style/ButtonNavigation"
             android:background="@drawable/btn_back_to_main"
-            app:layout_constraintWidth_percent="0.09"
+            app:layout_constraintWidth_percent="0.11"
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintStart_toStartOf="@id/first_tile_edge"
             app:layout_constraintTop_toTopOf="parent"

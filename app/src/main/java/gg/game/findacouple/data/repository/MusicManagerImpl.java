@@ -8,7 +8,6 @@ import android.os.IBinder;
 import android.util.Log;
 import java.util.Objects;
 import dagger.hilt.android.qualifiers.ApplicationContext;
-import gg.game.findacouple.R;
 import gg.game.findacouple.domain.repository.MusicManager;
 import gg.game.findacouple.domain.services.PlayerService;
 import gg.game.findacouple.domain.utils.Constants;
@@ -49,12 +48,6 @@ public class MusicManagerImpl implements MusicManager {
     @Override
     public void setEnabled(boolean value) {
         isMusicEnabled = value;
-    }
-
-    /** Возвращает ресурс фона для кнопки музыки */
-    @Override
-    public int getResId() {
-        return isMusicEnabled ? R.drawable.music_on : R.drawable.music_off;
     }
 
     /**

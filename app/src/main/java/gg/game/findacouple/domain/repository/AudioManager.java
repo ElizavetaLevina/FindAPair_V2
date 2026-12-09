@@ -6,8 +6,6 @@ public interface AudioManager {
     void initialize();
     boolean isMusicEnabled();
     boolean isSoundEnabled();
-    int getMusicResId();
-    int getSoundResId();
     void setMusicEnabled();
     void setSoundEnabled();
     void playSound(NameSoundEnum sound);

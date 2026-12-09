@@ -94,22 +94,6 @@ public class AudioManagerImpl implements AudioManager {
         return soundManager.isEnabled();
     }
 
-    /**
-     * Возвращает ресурс фона для кнопки музыки
-     */
-    @Override
-    public int getMusicResId() {
-        return musicManager.getResId();
-    }
-
-    /**
-     * Возвращает ресурс фона для кнопки звуковых эффектов
-     */
-    @Override
-    public int getSoundResId() {
-        return soundManager.getResId();
-    }
-
 
     /**
      * Устанавливает состояние фоновой музыки (включено/выключено)

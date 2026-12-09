@@ -88,14 +88,6 @@ public class SoundManagerImpl implements SoundManager {
     }
 
     /**
-     * Возвращает ресурс фона для кнопки звуковых эффектов
-     */
-    @Override
-    public int getResId() {
-        return isSoundEnabled ? R.drawable.sound_on : R.drawable.sound_off;
-    }
-
-    /**
      * Воспроизводит звуковой эффект, если звук включён и ресурсы не освобождены
      *
      * @param nameSoundEnum идентификатор звукового эффекта для воспроизведения

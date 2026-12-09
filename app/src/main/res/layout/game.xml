@@ -41,7 +41,8 @@
             app:layout_constraintDimensionRatio="1:1"
             app:layout_constraintStart_toStartOf="@id/left_line"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="0.09" />
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintWidth_percent="0.11" />
 
         <TextView
             android:id="@+id/number_level"
@@ -65,10 +66,19 @@
             android:id="@+id/divider_left"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginEnd="8dp"
             android:importantForAccessibility="no"
             android:src="@drawable/divider_short"
             app:layout_constraintDimensionRatio="H,10:1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/score_space_left"
+            app:layout_constraintTop_toTopOf="@id/text_score"
+            app:layout_constraintBottom_toBottomOf="@id/text_score" />
+
+        <Space
+            android:id="@+id/score_space_left"
+            style="@style/GameElement"
+            app:layout_constraintWidth_percent="0.025"
+            app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/text_score"
             app:layout_constraintTop_toTopOf="@id/text_score"
@@ -81,8 +91,7 @@
             app:layout_constraintHeight_percent="0.38"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/score"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@id/score_space_left"
             app:layout_constraintTop_toBottomOf="@id/btn_back" />
 
         <TextView
@@ -90,20 +99,28 @@
             style="@style/ScoreMainMenuStyle"
             android:text="0"
             app:layout_constraintBottom_toBottomOf="@id/text_score"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/score_space_right"
             app:layout_constraintStart_toEndOf="@id/text_score"
             app:layout_constraintTop_toTopOf="@id/text_score" />
+
+        <Space
+            android:id="@+id/score_space_right"
+            style="@style/GameElement"
+            app:layout_constraintWidth_percent="0.025"
+            app:layout_constraintStart_toEndOf="@id/score"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/score"
+            app:layout_constraintBottom_toBottomOf="@id/score" />
 
         <ImageView
             android:id="@+id/divider_right"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginStart="8dp"
             android:importantForAccessibility="no"
             android:scaleX="-1"
             android:src="@drawable/divider_short"
             app:layout_constraintDimensionRatio="H,10:1"
-            app:layout_constraintStart_toEndOf="@id/score"
+            app:layout_constraintStart_toEndOf="@id/score_space_right"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/score"
             app:layout_constraintBottom_toBottomOf="@id/score" />

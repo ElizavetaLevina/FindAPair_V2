@@ -8,6 +8,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.function.BooleanSupplier;
@@ -128,6 +129,9 @@ public class DialogManager {
             Runnable onCloseClick
     ) {
         Dialog dialog = createBaseDialog(R.layout.dialog_end, Gravity.CENTER, R.style.FullScreenDialog);
+        // Процентные направляющие макета рассчитываются от размеров окна.
+        dialog.getWindow().setLayout(WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT);
         TextView level = dialog.findViewById(R.id.end_level_name);
         level.setText(levelName);
         setupScore(dialog, score);
