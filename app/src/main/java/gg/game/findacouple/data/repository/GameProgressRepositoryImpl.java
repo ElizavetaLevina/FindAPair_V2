@@ -2,7 +2,6 @@ package gg.game.findacouple.data.repository;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 
 import dagger.hilt.android.qualifiers.ApplicationContext;
 import gg.game.findacouple.data.enums.SaveEnum;
@@ -43,15 +42,6 @@ public class GameProgressRepositoryImpl implements GameProgressRepository {
     }
 
     /**
-     * Сохраняет номер максимально достигнутого уровня
-     * @param value номер уровня
-     */
-    @Override
-    public void setMaxReachedLevel(int value) {
-        save.edit().putInt(SaveEnum.LEVEL.getKey(),value).apply();
-    }
-
-    /**
      * Возвращает счёт игрока
      * @return счёт
      */
@@ -60,12 +50,12 @@ public class GameProgressRepositoryImpl implements GameProgressRepository {
         return save.getInt(SaveEnum.TOTAL_SCORE.getKey(), 0);
     }
 
-    /**
-     * Сохраняет счёт игрока
-     * @param value счёт
-     */
     @Override
-    public void setScore(int value) {
-        save.edit().putInt(SaveEnum.TOTAL_SCORE.getKey(), value).apply();
+    public synchronized void saveVictory(int launchLevel, int unlockedLevel, int earnedScore) {
+        save.edit()
+                .putInt(SaveEnum.LEVEL_OPEN.getKey(), launchLevel)
+                .putInt(SaveEnum.LEVEL.getKey(), Math.max(getMaxReachedLevel(), unlockedLevel))
+                .putInt(SaveEnum.TOTAL_SCORE.getKey(), getScore() + earnedScore)
+                .apply();
     }
 }

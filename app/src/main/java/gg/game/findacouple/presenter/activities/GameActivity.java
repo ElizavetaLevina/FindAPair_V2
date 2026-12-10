@@ -116,7 +116,7 @@ public class GameActivity extends BaseActivity {
      */
     private void initializeGameBoard() {
         handler = new Handler(Looper.getMainLooper());
-        currentLevel = gameProgressLogic.getLaunchLevel();
+        currentLevel = gameProgressLogic.getLaunchLevel(controller.getCountLevels());
 
         controller.initialize(currentLevel);
         setScore();
@@ -196,6 +196,9 @@ public class GameActivity extends BaseActivity {
         if (!openCard) return;
 
         TurnResultDTO result = controller.onCardClick(cardId);
+        if (result.getStatusGame() == StatusGameEnum.WIN) {
+            savingData();
+        }
 
         switch (result.getStatusGame()) {
             case ONE_CARD_OPENED -> flippingCard(SideEnum.FRONT_SIDE, cardId);
@@ -231,7 +234,7 @@ public class GameActivity extends BaseActivity {
      * - Воспроизводит звуковой эффект
      * - Обновляет счёт игрока
      * - Скрывает совпавшую пару карт
-     * - При завершении уровня сохраняет прогресс и показывает диалог
+     * - При завершении уровня показывает диалог
      *
      * @param result DTO с результатом хода
      */
@@ -242,7 +245,6 @@ public class GameActivity extends BaseActivity {
         hideCard(result.getSecondCard());
 
         if (result.getStatusGame() == StatusGameEnum.WIN) {
-            savingData();
             createAndShowEndDialog();
         }
     }
@@ -303,9 +305,7 @@ public class GameActivity extends BaseActivity {
      * Сохранение результата: максимальный достигнутый уровень, следующий запускаемый уровень, счёт игрока
      */
     private void savingData() {
-        gameProgressLogic.setMaxReachedLevel(currentLevel + 1);
-        gameProgressLogic.setLaunchLevel(currentLevel + 1, controller.getCountLevels());
-        gameProgressLogic.setScore(controller.getScore());
+        gameProgressLogic.completeLevel(currentLevel, controller.getCountLevels(), controller.getScore());
     }
 
     /**

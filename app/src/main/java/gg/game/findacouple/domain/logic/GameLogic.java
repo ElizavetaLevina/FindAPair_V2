@@ -22,7 +22,6 @@ public class GameLogic {
     @Getter
     private final GameLevelDTO levelDTO;
 
-    private final GameLevelRepository gameLevelRepository;
     private final List<CardInfo> cardsInfo = new ArrayList<>(COUNT_CARD);
     private final BetweenTurnsState betweenTurnsState = new BetweenTurnsState(null, true);
     private int score = 0;
@@ -33,7 +32,6 @@ public class GameLogic {
      * @param gameLevelRepository репозиторий для получения данных уровня
      */
     public GameLogic(int level, GameLevelRepository gameLevelRepository) {
-        this.gameLevelRepository = gameLevelRepository;
         this.levelDTO = gameLevelRepository.getLevelData(level);
         for (int item : levelDTO.getNumberCardFrontSide()) {
             cardsInfo.add(new CardInfo(item, item > 0 ? ConditionEnum.CLOSED : ConditionEnum.HIDDEN));
@@ -49,14 +47,6 @@ public class GameLogic {
     }
 
     /**
-     * Возвращает количество уровней
-     * @return количество уровней
-     */
-    public int getCountLevels() {
-        return gameLevelRepository.getCountLevels();
-    }
-
-    /**
      * Обработка нажатия на карту
      * Логика работы:
      *  - Заполнение данных о картах в результат хода
@@ -67,6 +57,9 @@ public class GameLogic {
      * @return результат хода
      */
     public TurnResultDTO onCardClick(int cardId) {
+        if (cardId < 0 || cardId >= cardsInfo.size() || cardsInfo.get(cardId).getStatusCard() == ConditionEnum.HIDDEN)
+            return new TurnResultDTO(null, null, StatusGameEnum.IGNORED);
+
         TurnResultDTO currentTurn = new TurnResultDTO(null, null, null);
 
         if (betweenTurnsState.getFirstCardId() == null) {

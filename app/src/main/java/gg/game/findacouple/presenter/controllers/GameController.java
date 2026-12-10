@@ -9,6 +9,7 @@ import gg.game.findacouple.R;
 import gg.game.findacouple.data.dto.GameLevelDTO;
 import gg.game.findacouple.data.dto.TurnResultDTO;
 import gg.game.findacouple.data.enums.NameSoundEnum;
+import gg.game.findacouple.data.enums.StatusGameEnum;
 import gg.game.findacouple.domain.logic.GameLogic;
 import gg.game.findacouple.domain.repository.AudioManager;
 import gg.game.findacouple.domain.repository.GameLevelRepository;
@@ -103,8 +104,10 @@ public class GameController {
      * @return результат хода
      */
     public TurnResultDTO onCardClick(int cardId) {
-        audioManager.playSound(NameSoundEnum.BUTTON);
-        return gameLogic.onCardClick(cardId);
+        TurnResultDTO result = gameLogic.onCardClick(cardId);
+        if (result.getStatusGame() != StatusGameEnum.IGNORED)
+            audioManager.playSound(NameSoundEnum.BUTTON);
+        return result;
     }
 
     /**
@@ -120,7 +123,7 @@ public class GameController {
      * @return количество уровней
      */
     public int getCountLevels() {
-        return gameLogic.getCountLevels();
+        return gameLevelRepository.getCountLevels();
     }
 
     /**

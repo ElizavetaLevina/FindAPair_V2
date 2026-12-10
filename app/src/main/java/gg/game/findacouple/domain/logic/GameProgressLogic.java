@@ -15,8 +15,8 @@ public class GameProgressLogic {
      * Возвращает номер уровня для запуска
      * @return номер уровня
      */
-    public int getLaunchLevel() {
-        return gameProgressRepository.getLaunchLevel();
+    public int getLaunchLevel(int countLevels) {
+        return Math.max(1, Math.min(gameProgressRepository.getLaunchLevel(), countLevels));
     }
 
     /**
@@ -28,7 +28,7 @@ public class GameProgressLogic {
      * @param maxLevel последний доступный уровень
      */
     public void setLaunchLevel(int nextLevel, int maxLevel) {
-        gameProgressRepository.setLaunchLevel(Math.min(nextLevel, maxLevel));
+        gameProgressRepository.setLaunchLevel(Math.max(1, Math.min(nextLevel, maxLevel)));
     }
 
     /**
@@ -40,18 +40,6 @@ public class GameProgressLogic {
     }
 
     /**
-     * Сохраняет номер максимально достигнутого уровня
-     * Гарантирует что, максимально достигнутый уровень не может быть меньше ранее сохранённого
-     * Используется когда игрок закончил уже ранее пройденный уровень
-     *
-     * @param currentLevel текущий уровень, который был завершён
-     */
-    public void setMaxReachedLevel(int currentLevel) {
-        int savedMaxReachedLevel = getMaxReachedLevel();
-        gameProgressRepository.setMaxReachedLevel(Math.max(currentLevel, savedMaxReachedLevel));
-    }
-
-    /**
      * Возвращает счёт игрока
      * @return счёт
      */
@@ -59,11 +47,9 @@ public class GameProgressLogic {
         return gameProgressRepository.getScore();
     }
 
-    /**
-     * Сохраняет счёт игрока
-     * @param value счёт
-     */
-    public void setScore(int value) {
-        gameProgressRepository.setScore((getScore() + value));
+    /** Сохраняет победу и открывает следующий уровень, в том числе будущий. */
+    public void completeLevel(int currentLevel, int countLevels, int earnedScore) {
+        int nextLevel = currentLevel + 1;
+        gameProgressRepository.saveVictory(Math.min(nextLevel, countLevels), nextLevel, earnedScore);
     }
 }

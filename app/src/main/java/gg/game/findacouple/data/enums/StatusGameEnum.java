@@ -5,5 +5,6 @@ public enum StatusGameEnum {
     SAME_CARD_CLICKED,
     CORRECT_TURN,
     INCORRECT_TURN,
+    IGNORED,
     WIN
 }

@@ -9,7 +9,6 @@ import com.google.gson.reflect.TypeToken;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Type;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -24,7 +23,6 @@ import gg.game.findacouple.domain.utils.Constants;
  */
 public class GameLevelRepositoryImpl implements GameLevelRepository {
     private final Context context;
-    private boolean isSorted = false;
     private volatile List<GameLevelDTO> cachedLevels = null;
     private final Object lock = new Object();
 
@@ -64,6 +62,11 @@ public class GameLevelRepositoryImpl implements GameLevelRepository {
             if (levels == null || levels.isEmpty())
                 throw new RuntimeException("No levels found in " + FILE_NAME);
 
+            levels.sort(Comparator.comparingInt(GameLevelDTO::getLevel));
+            for (int i = 0; i < levels.size(); i++) {
+                if (levels.get(i).getLevel() != i + 1)
+                    throw new IllegalStateException("Invalid level number at position " + (i + 1));
+            }
             return levels;
         } catch (Exception e) {
             Log.e(Constants.TAG, "FATAL: Cannot load levels from " + FILE_NAME, e);
@@ -96,34 +99,9 @@ public class GameLevelRepositoryImpl implements GameLevelRepository {
     @Override
     public GameLevelDTO getLevelData(int level) {
         List<GameLevelDTO> levels = getCachedLevels();
-        if (level >= 1 && level <= levels.size()) {
-            GameLevelDTO currentLevel = levels.get(level - 1);
-            if (currentLevel.getLevel() == level)
-                return currentLevel;
-            else
-                return findLevelAfterSorting(level);
-        }
-        return new GameLevelDTO(0, 0, Collections.emptyList());
-    }
-
-    /**
-     * Сортирует кешированный список уровней и возвращает данные для указанного уровня
-     * Вызывается, когда уровни в кеше находятся в неправильном порядке
-     *
-     * @param level номер уровня для поиска
-     * @return DTO с данными уровня или объект по умолчанию если уровень не найден
-     */
-    private synchronized GameLevelDTO findLevelAfterSorting(int level) {
-        if (!isSorted) {
-            cachedLevels.sort(Comparator.comparingInt(GameLevelDTO::getLevel));
-            isSorted = true;
-        }
-
-        GameLevelDTO currentLevel = cachedLevels.get(level - 1);
-        if (currentLevel.getLevel() == level)
-            return currentLevel;
-
-        return new GameLevelDTO(0, 0, Collections.emptyList());
+        if (level < 1 || level > levels.size())
+            throw new IllegalArgumentException("Unknown level: " + level);
+        return levels.get(level - 1);
     }
 
     /**

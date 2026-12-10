@@ -1,6 +1,8 @@
 package gg.game.findacouple.domain.managers;
 
+import android.animation.Animator;
 import android.animation.AnimatorInflater;
+import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.content.Context;
 
@@ -21,6 +23,12 @@ import gg.game.findacouple.R;
 public class AnimationManager {
     private final Context context;
     private final List<AnimatorSet> activeAnimations = new ArrayList<>();
+    private final AnimatorListenerAdapter animationListener = new AnimatorListenerAdapter() {
+        @Override
+        public void onAnimationEnd(Animator animation) {
+            activeAnimations.remove(animation);
+        }
+    };
 
     public AnimationManager(@ApplicationContext Context context) {
         this.context = context;
@@ -33,9 +41,7 @@ public class AnimationManager {
      * @return новая анимация переворота
      */
     public AnimatorSet getFrontAnim() {
-        AnimatorSet animator = (AnimatorSet) AnimatorInflater.loadAnimator(context, R.animator.front_animator);
-        activeAnimations.add(animator);
-        return animator;
+        return createAnimation(R.animator.front_animator);
     }
 
     /**
@@ -45,7 +51,12 @@ public class AnimationManager {
      * @return новая анимация переворота
      */
     public AnimatorSet getBackAnim() {
-        AnimatorSet animator = (AnimatorSet) AnimatorInflater.loadAnimator(context, R.animator.back_animator);
+        return createAnimation(R.animator.back_animator);
+    }
+
+    private AnimatorSet createAnimation(int resourceId) {
+        AnimatorSet animator = (AnimatorSet) AnimatorInflater.loadAnimator(context, resourceId);
+        animator.addListener(animationListener);
         activeAnimations.add(animator);
         return animator;
     }
@@ -55,9 +66,8 @@ public class AnimationManager {
      * Используется для предотвращения утечек памяти при уничтожении активности.
      */
     public void cancelAllAnimations() {
-        for (AnimatorSet animator: activeAnimations) {
-            if (animator != null && animator.isRunning())
-                animator.cancel();
+        for (AnimatorSet animator : new ArrayList<>(activeAnimations)) {
+            animator.cancel();
         }
         activeAnimations.clear();
     }

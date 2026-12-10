@@ -91,7 +91,7 @@ public class LevelChoiceActivity extends BaseActivity {
         btnLevels = initializeTextViewList();
         final int lastAvailableLevel = gameProgressLogic.getMaxReachedLevel();
 
-        IntStream.range(0, lastAvailableLevel)
+        IntStream.range(0, Math.min(lastAvailableLevel, btnLevels.size()))
                 .forEach(item -> {
                     int colorRes = (item == lastAvailableLevel - 1) ? R.color.yellow : R.color.blue;
                     btnLevels.get(item).setTextColor(ContextCompat.getColor(this, colorRes));
