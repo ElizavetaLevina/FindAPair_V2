@@ -27,7 +27,6 @@ import javax.inject.Inject;
 
 import gg.game.findacouple.R;
 import gg.game.findacouple.data.enums.NameSoundEnum;
-import gg.game.findacouple.domain.managers.AdManager;
 import gg.game.findacouple.domain.repository.AudioManager;
 import gg.game.findacouple.domain.utils.ViewSpacingHelper;
 
@@ -39,10 +38,7 @@ import gg.game.findacouple.domain.utils.ViewSpacingHelper;
 public abstract class BaseActivity extends AppCompatActivity {
     @Inject
     AudioManager audioManager;
-    @Inject
-    AdManager adManager;
     protected ViewSpacingHelper viewSpacingHelper;
-    protected boolean isStartingNewActivity = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,29 +47,16 @@ public abstract class BaseActivity extends AppCompatActivity {
         initializeHelper();
     }
 
-    /**
-     * При остановке активности приостанавливает музыку,
-     * если остановка не вызвана переходом на новую активити
-     */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        audioManager.onScreenStarted();
+    }
+
     @Override
     protected void onStop() {
-        if (!isStartingNewActivity) audioManager.pauseMusic();
+        audioManager.onScreenStopped();
         super.onStop();
-    }
-
-    /**
-     * При перезапуске активити возобновляет воспроизведение музыки
-     */
-    @Override
-    protected void onRestart() {
-        audioManager.resumeMusic();
-        super.onRestart();
-    }
-
-    @Override
-    protected void onDestroy() {
-        adManager.destroy();
-        super.onDestroy();
     }
 
     /**
@@ -106,14 +89,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         });
         getOnBackPressedDispatcher().addCallback(this, getOnBackPressedCallback());
     }
-
-    /**
-     * Инициализация рекламного баннера
-     */
-   /* private void initializeBanner() {
-        BannerAdView banner = findViewById(R.id.banner);
-        adManager.initializeBanner(banner);
-    }*/
 
     /**
      * Создаёт обработчик нажатия системной кнопки "Назад"
@@ -160,7 +135,6 @@ public abstract class BaseActivity extends AppCompatActivity {
      * @param cls класс для Intent
      */
     protected void navigateTo(Class<?> cls) {
-        isStartingNewActivity = true;
         startActivity(new Intent(this, cls));
         finish();
     }

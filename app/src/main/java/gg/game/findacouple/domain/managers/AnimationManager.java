@@ -9,7 +9,10 @@ import android.content.Context;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.inject.Inject;
+
 import dagger.hilt.android.qualifiers.ApplicationContext;
+import dagger.hilt.android.scopes.ActivityScoped;
 import gg.game.findacouple.R;
 
 /**
@@ -20,6 +23,7 @@ import gg.game.findacouple.R;
  *  - Отслеживание активных анимаций
  *  - Отмена анимаций при необходимости
  */
+@ActivityScoped
 public class AnimationManager {
     private final Context context;
     private final List<AnimatorSet> activeAnimations = new ArrayList<>();
@@ -30,6 +34,7 @@ public class AnimationManager {
         }
     };
 
+    @Inject
     public AnimationManager(@ApplicationContext Context context) {
         this.context = context;
     }

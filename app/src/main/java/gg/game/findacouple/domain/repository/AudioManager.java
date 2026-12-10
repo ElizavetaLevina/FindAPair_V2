@@ -9,8 +9,6 @@ public interface AudioManager {
     void setMusicEnabled();
     void setSoundEnabled();
     void playSound(NameSoundEnum sound);
-    void pauseMusic();
-    void resumeMusic();
-    void unbindService();
-    void release();
+    void onScreenStarted();
+    void onScreenStopped();
 }

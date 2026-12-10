@@ -13,14 +13,19 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.function.BooleanSupplier;
 
+import javax.inject.Inject;
+
+import dagger.hilt.android.scopes.ActivityScoped;
 import gg.game.findacouple.R;
 
 /**
  * Менеджер для создания и управления диалоговыми окнами
  */
+@ActivityScoped
 public class DialogManager {
     private final Activity activity;
 
+    @Inject
     public DialogManager(Activity activity) {
         this.activity = activity;
     }

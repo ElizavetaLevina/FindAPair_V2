@@ -19,7 +19,6 @@ import javax.inject.Inject;
 import dagger.hilt.android.AndroidEntryPoint;
 import gg.game.findacouple.R;
 import gg.game.findacouple.domain.logic.GameProgressLogic;
-import gg.game.findacouple.domain.managers.AdManager;
 import gg.game.findacouple.domain.repository.GameLevelRepository;
 import gg.game.findacouple.domain.utils.Constants;
 
@@ -29,8 +28,6 @@ import gg.game.findacouple.domain.utils.Constants;
  */
 @AndroidEntryPoint
 public class LevelChoiceActivity extends BaseActivity {
-    @Inject
-    AdManager adManager;
     @Inject
     GameProgressLogic gameProgressLogic;
     @Inject
@@ -56,12 +53,6 @@ public class LevelChoiceActivity extends BaseActivity {
         updateTextSizeButtons();
         updateMarginsForButtons();
         showLayout();
-    }
-
-    @Override
-    public void onDestroy() {
-        adManager.destroy();
-        super.onDestroy();
     }
 
     @Override

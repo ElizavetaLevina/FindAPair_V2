@@ -27,9 +27,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service
-            android:name=".domain.services.PlayerService"
-            android:enabled="true"/>
         <activity
             android:name=".presenter.activities.LevelChoiceActivity"
             android:exported="true"
