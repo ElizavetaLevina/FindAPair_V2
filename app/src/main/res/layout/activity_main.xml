@@ -14,7 +14,7 @@
         android:src="@drawable/background_main_menu"
         tools:ignore="ContentDescription" />
 
-    <gg.game.findacouple.presenter.views.StrokeTextView
+    <ru.murmuring.findapair.presenter.views.StrokeTextView
         android:id="@+id/name_app"
         style="@style/NameApplication"
         android:gravity="top|center_horizontal"

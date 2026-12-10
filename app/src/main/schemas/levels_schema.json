@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gg.game.findacouple/levels_schema.json",
+  "$id": "https://ru.murmuring.findapair/levels_schema.json",
   "title": "Level Data",
   "description": "Schema for game level configuration files",
   "type": "array",

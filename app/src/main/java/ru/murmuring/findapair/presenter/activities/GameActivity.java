@@ -1,0 +1,351 @@
+package ru.murmuring.findapair.presenter.activities;
+
+import static android.view.View.VISIBLE;
+
+import android.animation.AnimatorSet;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+import javax.inject.Inject;
+
+import dagger.hilt.android.AndroidEntryPoint;
+import ru.murmuring.findapair.R;
+import ru.murmuring.findapair.data.dto.TurnResultDTO;
+import ru.murmuring.findapair.data.enums.NameSoundEnum;
+import ru.murmuring.findapair.data.enums.SideEnum;
+import ru.murmuring.findapair.data.enums.StatusGameEnum;
+import ru.murmuring.findapair.domain.logic.GameProgressLogic;
+import ru.murmuring.findapair.domain.managers.AnimationManager;
+import ru.murmuring.findapair.domain.managers.DialogManager;
+import ru.murmuring.findapair.presenter.controllers.GameController;
+
+/**
+ * Активити для игры.
+ * Основные функции:
+ * - Управление игровым процессом и UI
+ * - Обработка пользовательского ввода (нажатия карт, кнопок)
+ * - Взаимодействие с игровым контроллером
+ * - Управление звуками и музыкой
+ * - Навигация между экранами
+ */
+@AndroidEntryPoint
+public class GameActivity extends BaseActivity {
+    private static final int FLIP_DELAY = 800;
+    private static final int START_DELAY = 2000;
+    private static final int CARD_CAMERA_DISTANCE = 8000;
+    private static final float LEVEL_TEXT_HEIGHT_RATIO = 0.25f;
+    private static final float SCORE_TEXT_HEIGHT_RATIO = 0.21f;
+
+    @Inject
+    DialogManager dialogManager;
+    @Inject
+    AnimationManager animationManager;
+    @Inject
+    GameProgressLogic gameProgressLogic;
+    @Inject
+    GameController controller;
+
+    private Handler handler;
+    private boolean openCard = false;
+    private int currentLevel;
+
+    private List<ImageView> cardsFront = new ArrayList<>();
+    private List<ImageView> cardsBack = new ArrayList<>();
+    private List<Integer> backgroundsCard;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.game);
+        initializeApplication();
+    }
+
+    @Override
+    public void onDestroy() {
+        animationManager.cancelAllAnimations();
+        handler.removeCallbacksAndMessages(null);
+        super.onDestroy();
+    }
+
+    @Override
+    void navigateToBackActivity() {
+        navigateTo(LevelChoiceActivity.class);
+    }
+
+    /**
+     * Переход на следующий уровень или в меню выбора уровней
+     * Если текущий уровень последний - переход в меню, иначе на следующий уровень
+     */
+    @Override
+    void navigateToNextActivity() {
+        Class<?> cls = currentLevel == controller.getCountLevels() ? LevelChoiceActivity.class : GameActivity.class;
+        navigateTo(cls);
+    }
+
+    @Override
+    protected void initializeApplication() {
+        super.initializeApplication();
+        initializeGameBoard();
+        View board = findViewById(R.id.cards_container);
+        board.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                board.getViewTreeObserver().removeOnPreDrawListener(this);
+                updateTextSizeForInterface();
+                updateLeftMarginsForCards();
+                board.setVisibility(VISIBLE);
+                startLevel();
+                return false;
+            }
+        });
+    }
+
+    /**
+     * Инициализация views игрового поля
+     */
+    private void initializeGameBoard() {
+        handler = new Handler(Looper.getMainLooper());
+        currentLevel = gameProgressLogic.getLaunchLevel(controller.getCountLevels());
+
+        controller.initialize(currentLevel);
+        setScore();
+
+        ((TextView) findViewById(R.id.number_level)).setText(controller.getNameLevel());
+
+        cardsFront = initializeImageViewList("");
+        cardsBack = initializeImageViewList("_background");
+
+        backgroundsCard = controller.getBackgroundsFrontSide();
+
+        for (int i = 0; i < backgroundsCard.size(); i++) {
+            boolean visible = backgroundsCard.get(i) != 0;
+
+            if (visible) {
+                int id = i;
+                cardsFront.get(i).setOnClickListener(view -> onClickCard(id));
+                cardsFront.get(i).setImageResource(backgroundsCard.get(i));
+            } else
+                cardsFront.get(i).setVisibility(View.INVISIBLE);
+        }
+    }
+
+    /**
+     * Инициализирует список ImageView для карточек
+     *
+     * @param prefixSecond второй префикс для ID view (для рубашки "_background", а для лицевой стороны - "")
+     * @return список инициализированных ImageView
+     */
+    private List<ImageView> initializeImageViewList(
+            String prefixSecond
+    ) {
+        int countCard = controller.getCountCard();
+        return IntStream.range(0, countCard)
+                .mapToObj(i -> (ImageView) findViewById(initializeView("card", prefixSecond, i + 1)))
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Начало уровня: лицевая сторона карт видна, через задержку карты переворачиваются рубашкой вверх
+     */
+    private void startLevel() {
+        handler.postDelayed(this::flippingAllCards, START_DELAY);
+    }
+
+    /**
+     * Переворот всех карт рубашкой вверх с установкой расстояния камеры для 3D-анимации переворота
+     * Большее значение = менее выраженная перспектива
+     */
+    private void flippingAllCards() {
+        final float scale = getResources()
+                .getDisplayMetrics()
+                .density;
+        int cardBack = controller.getBackgroundBackSide();
+
+        for (int i = 0; i < backgroundsCard.size(); i++) {
+            if (backgroundsCard.get(i) != 0) {
+                cardsBack.get(i).setVisibility(VISIBLE);
+                cardsBack.get(i).setImageResource(cardBack);
+                cardsBack.get(i).setCameraDistance(CARD_CAMERA_DISTANCE * scale);
+                cardsFront.get(i).setCameraDistance(CARD_CAMERA_DISTANCE * scale);
+                flippingCard(SideEnum.BACK_SIDE, i);
+            }
+        }
+        openCard = true;
+    }
+
+    /**
+     * Обработка нажатия на карту
+     * Логика работы:
+     * - Получение DTO результата нажатия карты
+     * - Обработка в зависимости от полученного статуса игры
+     *
+     * @param cardId id нажатой карты
+     */
+    private void onClickCard(int cardId) {
+        if (!openCard) return;
+
+        TurnResultDTO result = controller.onCardClick(cardId);
+        if (result.getStatusGame() == StatusGameEnum.WIN) {
+            savingData();
+        }
+
+        switch (result.getStatusGame()) {
+            case ONE_CARD_OPENED -> flippingCard(SideEnum.FRONT_SIDE, cardId);
+            case SAME_CARD_CLICKED -> flippingCard(SideEnum.BACK_SIDE, result.getSecondCard());
+            case CORRECT_TURN, WIN -> executeCardTurn(result, () -> handleCorrectTurn(result));
+            case INCORRECT_TURN -> executeCardTurn(result, () -> handleIncorrectTurn(result));
+        }
+    }
+
+    /**
+     * Выполняет анимацию и логику хода с двумя картами:
+     * - Открывает вторую карту
+     * - Блокирует взаимодействие на время анимации
+     * - Выполняет логику хода через задержку
+     * - Разблокирует взаимодействие
+     *
+     * @param result    DTO с результатом хода
+     * @param turnLogic колбэк для логики хода
+     */
+    private void executeCardTurn(TurnResultDTO result, Runnable turnLogic) {
+        flippingCard(SideEnum.FRONT_SIDE, result.getSecondCard());
+        openCard = false;
+        handler.postDelayed(() -> {
+            if (!isDestroyed() && !isFinishing()) {
+                turnLogic.run();
+                openCard = true;
+            }
+        }, FLIP_DELAY);
+    }
+
+    /**
+     * Обрабатывает совпавшую пару карт:
+     * - Воспроизводит звуковой эффект
+     * - Обновляет счёт игрока
+     * - Скрывает совпавшую пару карт
+     * - При завершении уровня показывает диалог
+     *
+     * @param result DTO с результатом хода
+     */
+    private void handleCorrectTurn(TurnResultDTO result) {
+        audioManager.playSound(NameSoundEnum.CORRECT_PAIR);
+        setScore();
+        hideCard(result.getFirstCard());
+        hideCard(result.getSecondCard());
+
+        if (result.getStatusGame() == StatusGameEnum.WIN) {
+            createAndShowEndDialog();
+        }
+    }
+
+    /**
+     * Обрабатывает несовпавшую пару карт:
+     * - Воспроизводит звуковой эффект
+     * - Переворачивает обе карты рубашкой вверх
+     *
+     * @param result DTO с результатом хода
+     */
+    private void handleIncorrectTurn(TurnResultDTO result) {
+        audioManager.playSound(NameSoundEnum.INCORRECT_PAIR);
+        flippingCard(SideEnum.BACK_SIDE, result.getFirstCard());
+        flippingCard(SideEnum.BACK_SIDE, result.getSecondCard());
+    }
+
+    /**
+     * Переворот карты (на лицевую сторону или рубашку)
+     *
+     * @param sideEnum на какую сторону перевернуть
+     * @param id       id карты
+     */
+    private void flippingCard(SideEnum sideEnum, int id) {
+        boolean isFrontSide = sideEnum == SideEnum.FRONT_SIDE;
+
+        AnimatorSet frontAnim = animationManager.getFrontAnim();
+        AnimatorSet backAnim = animationManager.getBackAnim();
+
+        ImageView cardFront = isFrontSide ? cardsBack.get(id) : cardsFront.get(id);
+        ImageView cardBack = isFrontSide ? cardsFront.get(id) : cardsBack.get(id);
+
+        frontAnim.setTarget(cardFront);
+        backAnim.setTarget(cardBack);
+
+        frontAnim.start();
+        backAnim.start();
+    }
+
+    /**
+     * Скрытие карты (лицевой стороны и рубашки)
+     *
+     * @param idCard id карты
+     */
+    private void hideCard(int idCard) {
+        cardsFront.get(idCard).setVisibility(View.INVISIBLE);
+        cardsBack.get(idCard).setVisibility(View.INVISIBLE);
+    }
+
+    /**
+     * Обновление счёта, полученного из контроллера
+     */
+    private void setScore() {
+        ((TextView) findViewById(R.id.score)).setText(getString(R.string.score, controller.getScore()));
+    }
+
+    /**
+     * Сохранение результата: максимальный достигнутый уровень, следующий запускаемый уровень, счёт игрока
+     */
+    private void savingData() {
+        gameProgressLogic.completeLevel(currentLevel, controller.getCountLevels(), controller.getScore());
+    }
+
+    /**
+     * Показывает результат пройденного уровня.
+     */
+    private void createAndShowEndDialog() {
+        var dialog = dialogManager.createEndLevelDialog(
+                controller.getNameLevel(),
+                controller.getScore(),
+                () -> {
+                    playButtonSound();
+                    navigateToNextActivity();
+                },
+                () -> {
+                    playBackSound();
+                    navigateToBackActivity();
+                }
+        );
+
+        dialog.show();
+    }
+
+    /**
+     * Размер текста зависит от высоты шапки.
+     */
+    private void updateTextSizeForInterface() {
+        View header = findViewById(R.id.top_container);
+        updateTextSizeFixed(header.getHeight() * LEVEL_TEXT_HEIGHT_RATIO, (TextView) findViewById(R.id.number_level));
+        fitScoreText(header.getHeight() * SCORE_TEXT_HEIGHT_RATIO);
+    }
+
+    /**
+     * Установка отступов между картами в строке
+     */
+    private void updateLeftMarginsForCards() {
+        var margin = cardsFront.get(4).getTop() - cardsFront.get(0).getBottom();
+        Predicate<Integer> filter = index -> index % 4 != 0;
+
+        updateLeftMarginForTextViews(margin, filterByIndex(cardsBack, filter));
+        updateLeftMarginForTextViews(margin, filterByIndex(cardsFront, filter));
+    }
+
+}
