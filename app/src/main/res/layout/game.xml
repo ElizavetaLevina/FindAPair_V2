@@ -46,7 +46,7 @@
 
         <TextView
             android:id="@+id/number_level"
-            style="@style/GameHeaderText"
+            style="@style/GameLevelText"
             android:gravity="end|center_vertical"
             android:text="@string/level"
             app:layout_constraintStart_toEndOf="@id/btn_back"

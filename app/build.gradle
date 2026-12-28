@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace 'ru.murmuring.findapair'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId "ru.murmuring.findapair"
         minSdk 26
-        targetSdk 35
-        versionCode 5
-        versionName "1.2"
+        targetSdk 36
+        versionCode 1
+        versionName "1.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

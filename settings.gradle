@@ -16,5 +16,5 @@ dependencyResolutionManagement {
         maven { url 'https://example.com/maven' }
     }
 }
-rootProject.name = "FindACouple"
+rootProject.name = "FindAPair"
 include ':app'
